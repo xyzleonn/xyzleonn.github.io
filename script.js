@@ -4,6 +4,14 @@ const year = document.querySelector("[data-year]");
 if (year) year.textContent = new Date().getFullYear();
 
 const revealItems = document.querySelectorAll(".reveal");
+// Stagger siblings (project cards, showcase cards, photo frames) so a grid
+// builds up in sequence instead of popping in as one block. Delay is set
+// inline per element; CSS consumes it via --reveal-delay.
+revealItems.forEach((item) => {
+  const siblings = [...item.parentElement.children].filter((el) => el.classList.contains("reveal"));
+  const index = Math.min(siblings.indexOf(item), 3);
+  item.style.setProperty("--reveal-delay", `${index * 80}ms`);
+});
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
     (entries, currentObserver) => {
@@ -52,6 +60,27 @@ if (menuButton && primaryNav) {
   });
 }
 
+// Prefetch internal pages before the tap/click lands, so navigation feels
+// instant. Chrome also gets speculation-rules prerendering (inline in the
+// head); this fetch fallback covers Safari/Firefox. Skipped on data-saver
+// and slow connections.
+const prefetched = new Set();
+const prefetchPage = (link) => {
+  const url = new URL(link.href, location.href);
+  if (url.origin !== location.origin || prefetched.has(url.href)) return;
+  if (url.pathname === location.pathname && url.search === location.search) return;
+  const conn = navigator.connection;
+  if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
+  prefetched.add(url.href);
+  fetch(url.href, { credentials: "same-origin" }).catch(() => prefetched.delete(url.href));
+};
+for (const type of ["pointerover", "focusin", "touchstart", "pointerdown"]) {
+  document.addEventListener(type, (event) => {
+    const link = event.target.closest && event.target.closest("a[href]");
+    if (link) prefetchPage(link);
+  }, { passive: true });
+}
+
 // Page transitions for internal navigation (main page <-> subpages).
 // Runs in every browser on purpose: cross-document View Transitions are
 // missing or unreliable in Firefox/Safari, and detecting them via
@@ -81,6 +110,8 @@ if (!reduceMotion.matches) {
     root.classList.remove("page-enter");
     void root.offsetWidth;
     root.classList.add("page-leaving");
-    setTimeout(() => { location.href = url.href; }, 240);
+    // Navigate after 140ms: long enough to read as a fade, short enough to
+    // never feel like waiting. The new page's enter fade carries the rest.
+    setTimeout(() => { location.href = url.href; }, 140);
   });
 }

@@ -26,10 +26,11 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css?v=10" />
+    <link rel="stylesheet" href="../styles.css?v=11" />
     <link rel="stylesheet" href="../portfolio-pages.css?v=2" />
-    <script>document.documentElement.classList.add("page-enter");</script>
-    <script src="../script.js?v=5" defer></script>
+    <script>document.documentElement.classList.add("page-enter", "js");</script>
+    <script type="speculationrules">{"prerender":[{"source":"list","urls":["/","/photography/","/gfx/"],"eagerness":"moderate"}],"prefetch":[{"source":"list","urls":["/","/photography/","/gfx/"],"eagerness":"eager"}]}</script>
+    <script src="../script.js?v=6" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
@@ -50,7 +51,7 @@
       <section class="subpage-content" aria-labelledby="code-work">
         <p class="subpage-kicker" id="code-work">Selected builds</p>
         <div class="subpage-grid">
-          <article class="subpage-card">
+          <article class="subpage-card reveal">
             <div class="subpage-art code-art"><code><span class="code-accent">const</span> nextFavorite = await discover({
   films: true,
   series: true,
@@ -60,7 +61,7 @@
 watchlist.save(nextFavorite);</code><span class="subpage-art-label">PRODUCT · REACT / TYPESCRIPT</span></div>
             <div class="subpage-card-copy"><h2>KinoVault</h2><p>A home for your next favorite film, series, or anime.</p></div>
           </article>
-          <article class="subpage-card">
+          <article class="subpage-card reveal">
             <div class="subpage-art code-art"><code><span class="code-accent">theme</span>.tokens = {
   color: palette,
   type: scale,

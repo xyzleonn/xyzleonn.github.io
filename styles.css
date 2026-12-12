@@ -137,7 +137,7 @@ h1, h2, h3, p { margin-top: 0; }
 .site-footer .wordmark { font-size: 19px; }
 .site-footer .back-top { justify-self: end; }
 .copyright { font-family: var(--mono); }
-.reveal { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; }
+.reveal { opacity: 1; transform: none; transition: opacity .65s ease, transform .65s ease; transition-delay: var(--reveal-delay, 0ms); }
 .js .reveal { opacity: 0; transform: translateY(18px); }
 .js .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
