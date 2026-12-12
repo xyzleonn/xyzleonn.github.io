@@ -18,17 +18,3 @@ if ("IntersectionObserver" in window) {
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
-
-const discordButton = document.querySelector("[data-copy-discord]");
-const copyStatus = document.querySelector(".copy-status");
-discordButton?.addEventListener("click", async () => {
-  try {
-    await navigator.clipboard.writeText("sovair");
-    if (copyStatus) copyStatus.textContent = "Copied — see you on Discord.";
-  } catch {
-    if (copyStatus) copyStatus.textContent = "Discord: sovair";
-  }
-  window.setTimeout(() => {
-    if (copyStatus) copyStatus.textContent = "";
-  }, 2600);
-});
