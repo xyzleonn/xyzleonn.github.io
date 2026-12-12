@@ -42,8 +42,11 @@ of truth for project preferences and hard-won gotchas. Global rules
    rise in sequence: 160ms steps (cap index 4), 800ms ease-out. Images fade
    in over 600ms once decoded — never pop.
 6. **Lightweight without compromise.** Images sized to display (≤1200px,
-   WebP q78 / JPEG q82). Originals in `assets/photography|gfx` stay untouched;
-   only the `assets/optimized*` derivatives get resized/recompressed.
+   WebP q78 / JPEG q82). Transparent GFX PNG fallbacks are paletted
+   (`-type PaletteAlpha -colors 256`) — ~90% smaller, alpha preserved, and
+   only ever loaded by browsers without WebP. Originals in
+   `assets/photography|gfx` stay untouched; only the `assets/optimized*`
+   derivatives get resized/recompressed.
 7. **Commit and push after every fix** (user expects live deployment, ~1 min
    via GitHub Pages). Imperative English commit messages, e.g.
    `Fix black hover frames and restore staggered card reveals`.
