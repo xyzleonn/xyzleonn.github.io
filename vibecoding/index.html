@@ -26,16 +26,18 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="../styles.css?v=7" />
+    <link rel="stylesheet" href="../styles.css?v=8" />
     <link rel="stylesheet" href="../portfolio-pages.css?v=2" />
+    <script src="../script.js?v=3" defer></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
     <header class="site-header">
       <a class="wordmark" href="../" aria-label="Leon, home"><img class="pixel-logo" src="../assets/asterisk.svg" alt="" width="20" height="20" loading="eager" decoding="async" />leon<span>.</span></a>
-      <nav class="navigation" aria-label="Main navigation">
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
         <a href="../#work">Selected work</a><a href="../photography/">Photography</a><a href="./" aria-current="page">Vibecoding</a><a href="../gfx/">GFX</a><a href="../#about">About</a>
       </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span></button>
       <a class="availability" href="../#contact">Connect <span aria-hidden="true">→</span></a>
     </header>
     <main id="main" class="subpage-main" tabindex="-1">
