@@ -70,6 +70,8 @@ Then open [http://localhost:4173](http://localhost:4173).
     └── readme-cover.svg   # Repository cover artwork
 ```
 
+All three icon links carry a `?v=` cache key. Bump it on every page when the icon artwork changes, so browsers drop the old favicon.
+
 ## Contact
 
 Find Leon on [GitHub](https://github.com/xyzleonn) or say hello on Discord: **sovair**.
