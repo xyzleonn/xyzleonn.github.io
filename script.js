@@ -51,3 +51,33 @@ if (menuButton && primaryNav) {
     if (!event.matches) setOpen(false);
   });
 }
+
+// Page-transition fallback for browsers without cross-document View
+// Transitions: fade to the page colour, then navigate. Same-page anchors,
+// external links and modified clicks (new tab etc.) always behave normally.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+if (!("startViewTransition" in document) && !reduceMotion.matches) {
+  const overlay = document.createElement("div");
+  overlay.className = "page-transition-overlay";
+  overlay.setAttribute("aria-hidden", "true");
+  document.body.appendChild(overlay);
+
+  const root = document.documentElement;
+  root.classList.add("page-entering");
+  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("page-entering")));
+
+  // Back/forward cache restores the page with the leaving class still on.
+  window.addEventListener("pageshow", () => root.classList.remove("page-leaving", "page-entering"));
+
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const link = event.target.closest("a[href]");
+    if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
+    const url = new URL(link.href, location.href);
+    if (url.origin !== location.origin) return;
+    if (url.pathname === location.pathname && url.search === location.search) return;
+    event.preventDefault();
+    root.classList.add("page-leaving");
+    setTimeout(() => { location.href = url.href; }, 220);
+  });
+}
