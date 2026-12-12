@@ -240,7 +240,7 @@ body {
   backdrop-filter: blur(18px);
   grid-template-columns: auto 1fr auto;
 }
-.wordmark { display: inline-flex; align-items: center; gap: 0; color: #f0f3f4; font-size: 23px; letter-spacing: -.045em; }
+.wordmark { display: inline-flex; align-items: center; gap: 0; color: #f0f3f4; font-size: 15px; letter-spacing: -.045em; }
 .wordmark .pixel-logo { margin-right: 7px; }
 .wordmark > span:last-child { color: #b7d0e2; }
 .pixel-logo { color: #b8d5ea !important; font-size: 20px; filter: drop-shadow(0 0 8px rgba(158,198,226,.5)); }
@@ -248,7 +248,7 @@ body {
 .navigation { justify-content: center; }
 .navigation a { color: #c0c6c9; font-size: 15px; }
 .navigation a:hover, .navigation a:focus-visible { color: white; }
-.availability { padding: 9px 13px; border: 1px solid rgba(226,237,243,.14); border-radius: 8px; color: #edf1f3; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(151,183,205,.08)); box-shadow: inset 0 1px rgba(255,255,255,.08); font-size: 16px; }
+.availability { padding: 9px 13px; border: 1px solid rgba(226,237,243,.14); border-radius: 8px; color: #edf1f3; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(151,183,205,.08)); box-shadow: inset 0 1px rgba(255,255,255,.08); font-size: 11px; }
 .availability span { color: #c9dceb; font-size: 13px; }
 .hero { min-height: 610px; padding-top: 63px; padding-bottom: 65px; }
 .eyebrow { color: #9ca8ae; }
