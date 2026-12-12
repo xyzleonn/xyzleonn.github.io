@@ -9,8 +9,8 @@ const revealItems = document.querySelectorAll(".reveal");
 // inline per element; CSS consumes it via --reveal-delay.
 revealItems.forEach((item) => {
   const siblings = [...item.parentElement.children].filter((el) => el.classList.contains("reveal"));
-  const index = Math.min(siblings.indexOf(item), 3);
-  item.style.setProperty("--reveal-delay", `${index * 80}ms`);
+  const index = Math.min(siblings.indexOf(item), 4);
+  item.style.setProperty("--reveal-delay", `${index * 140}ms`);
 });
 if ("IntersectionObserver" in window) {
   const observer = new IntersectionObserver(
@@ -28,6 +28,16 @@ if ("IntersectionObserver" in window) {
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
+
+// Fade images in once decoded instead of popping when the bytes arrive.
+document.querySelectorAll("picture img").forEach((img) => {
+  const done = () => img.classList.add("img-loaded");
+  if (img.complete) done();
+  else {
+    img.addEventListener("load", done, { once: true });
+    img.addEventListener("error", done, { once: true });
+  }
+});
 
 // Mobile dropdown menu (button/panel only rendered below 640px via CSS).
 const menuButton = document.querySelector(".menu-button");
@@ -72,7 +82,28 @@ const prefetchPage = (link) => {
   const conn = navigator.connection;
   if (conn && (conn.saveData || /(^|-)2g$/.test(conn.effectiveType || ""))) return;
   prefetched.add(url.href);
-  fetch(url.href, { credentials: "same-origin" }).catch(() => prefetched.delete(url.href));
+  fetch(url.href, { credentials: "same-origin" })
+    .then((res) => res.text())
+    .then((html) => {
+      // Warm the target page's first images too, so they are decoded (or
+      // nearly) by the time the staggered reveal reaches them.
+      const seen = new Set();
+      for (const match of html.matchAll(/(?:src|srcset)="([^"]+)"/gi)) {
+        for (const part of match[1].split(",")) {
+          const raw = part.trim().split(/\s+/)[0];
+          if (!raw || !raw.includes("/assets/") || !/\.(webp|jpe?g|png)(\?|$)/i.test(raw)) continue;
+          const imgUrl = new URL(raw, url).href;
+          if (seen.has(imgUrl)) continue;
+          seen.add(imgUrl);
+          if (seen.size > 6) return;
+          const warm = new Image();
+          warm.decoding = "async";
+          if ("fetchPriority" in warm) warm.fetchPriority = "low";
+          warm.src = imgUrl;
+        }
+      }
+    })
+    .catch(() => prefetched.delete(url.href));
 };
 for (const type of ["pointerover", "focusin", "touchstart", "pointerdown"]) {
   document.addEventListener(type, (event) => {
