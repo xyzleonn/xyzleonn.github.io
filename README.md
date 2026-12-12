@@ -65,6 +65,8 @@ Then open [http://localhost:4173](http://localhost:4173).
     ├── optimized-webp/    # Smaller WebP versions served to modern browsers
     ├── asterisk.svg       # Wordmark symbol (prevents emoji rendering)
     ├── leon-mark.svg      # Browser tab icon (same symbol, bolder strokes)
+    ├── favicon-32.png     # Raster tab icon for browsers without SVG support
+    ├── apple-touch-icon.png # Home screen icon for iOS
     └── readme-cover.svg   # Repository cover artwork
 ```
 
