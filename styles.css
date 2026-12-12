@@ -448,3 +448,79 @@ body {
   .contact-button, .discord-button { min-height: 46px; }
   .round-link { width: 48px; height: 48px; flex-basis: 48px; }
 }
+
+/* Touch-only layout fixes (phones/tablets with a coarse primary pointer).
+   Everything below is gated on (hover: none) and (pointer: coarse), so
+   mouse/trackpad layouts — including narrow desktop windows — are untouched. */
+@media (hover: none) and (pointer: coarse) and (max-width: 820px) {
+  html, body { overflow-x: clip; }
+  a, button { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+  .page-shell { width: calc(100% - 40px); }
+
+  /* Header: respect the notch/Dynamic Island instead of a fixed 7px. */
+  .site-header {
+    top: max(7px, env(safe-area-inset-top));
+    margin-top: max(7px, env(safe-area-inset-top));
+    min-width: 0;
+  }
+  .navigation { min-width: 0; }
+
+  /* Type: desktop sizes/letter-spacing fill the whole phone width and make
+     words collide, so shrink the scale and loosen tracking on touch. */
+  .hero h1, .contact-content h2 {
+    font-size: clamp(36px, 10vw, 54px);
+    letter-spacing: -.035em;
+    line-height: 1.07;
+    text-wrap: balance;
+  }
+  .section-heading h2, .about-main h2 {
+    font-size: clamp(34px, 9.5vw, 52px);
+    letter-spacing: -.035em;
+    line-height: 1.07;
+    text-wrap: balance;
+  }
+  .hero .eyebrow { flex-wrap: wrap; row-gap: 4px; line-height: 1.7; letter-spacing: .045em; }
+
+  /* Hero: text and the round arrow must not sit side-by-side on touch. */
+  .hero-bottom { flex-direction: column; align-items: flex-start; gap: 18px; max-width: none; }
+  .hero-description { max-width: 34rem; }
+
+  /* Hero art meta can collide with the index label on small phones. */
+  .hero-art { padding-bottom: 54px; }
+  .art-caption { left: 16px; bottom: 14px; font-size: 9px; }
+  .art-index { right: 16px; bottom: 14px; font-size: 9px; }
+
+  /* About decoration stays a faint background shape, never on top of text. */
+  .about-object { right: -30px; width: 150px; height: 150px; opacity: .16; }
+  .interest-list { max-width: none; }
+  .interest-list span { padding: 8px 11px; }
+
+  /* Discord row: separate handle and action visually, allow wrapping. */
+  .discord-button { flex-wrap: wrap; row-gap: 2px; min-height: 50px; padding-block: 10px; }
+  .discord-handle { margin-right: 14px; font-size: 12px; }
+  .copy-label { font-size: 12px; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.18); }
+  .contact-button, .discord-button { font-size: 13px; }
+
+  /* Footer: stack the rows and clear the home indicator / Safari bar. */
+  .site-footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+}
+
+/* Phones: the pill nav cannot fit Selected work + About + Connect — the
+   middle links overflowed into the Connect button. Show only Connect;
+   the sections remain reachable by scrolling. */
+@media (hover: none) and (pointer: coarse) and (max-width: 640px) {
+  .site-header { grid-template-columns: auto auto; justify-content: space-between; }
+  .navigation { display: none; }
+  .availability { min-height: 44px; padding: 10px 14px; font-size: 12px; }
+
+  .site-footer { grid-template-columns: 1fr auto; }
+  .site-footer > span:nth-child(2) { grid-column: 1 / -1; grid-row: 2; }
+  .site-footer .back-top { grid-column: 1; grid-row: 3; justify-self: start; }
+}
+
+/* Small phones: allow the Discord action onto its own right-aligned line
+   instead of squeezing handle and label together. */
+@media (hover: none) and (pointer: coarse) and (max-width: 380px) {
+  .discord-handle { margin-left: auto; }
+  .copy-label { margin-left: auto; border-left: 0; padding-left: 0; }
+}
