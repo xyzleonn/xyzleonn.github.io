@@ -1,0 +1,65 @@
+<div align="center">
+  <img src="assets/readme-cover.svg" alt="Leon — creative developer portfolio" width="100%" />
+
+  <p>
+    <a href="https://xyzleonn.github.io/">Live portfolio</a>
+    · <a href="https://xyzleonn.github.io/photography/">Photography</a>
+    · <a href="https://xyzleonn.github.io/vibecoding/">Vibecoding</a>
+    · <a href="https://xyzleonn.github.io/gfx/">GFX</a>
+  </p>
+
+  <p><strong>A small home for thoughtful interfaces, visual experiments, and useful digital things.</strong></p>
+</div>
+
+---
+
+## About
+
+Leon is a Cologne-based creative developer exploring the space between design and code. This portfolio brings together selected projects, photography, creative coding, and graphic experiments.
+
+## Explore
+
+| Area | What’s inside |
+| --- | --- |
+| **Selected work** | KinoVault and Interface Lab |
+| **Photography** | A collection of moments, textures, and details |
+| **Vibecoding** | Small experiments and useful products built through curiosity |
+| **GFX** | Digital objects, typography, and visual studies |
+
+## Built with
+
+This is a lightweight static site built with **HTML, CSS, and vanilla JavaScript**. It has no build step or runtime dependencies and is published with GitHub Pages.
+
+## Run locally
+
+From the repository root, start a small local server:
+
+```bash
+python3 -m http.server 4173
+```
+
+Then open [http://localhost:4173](http://localhost:4173).
+
+## Project structure
+
+```text
+.
+├── index.html
+├── styles.css
+├── portfolio-pages.css
+├── script.js
+├── photography/
+├── vibecoding/
+├── gfx/
+└── assets/
+    ├── photography/       # Original photographs
+    ├── gfx/               # Original visual assets
+    ├── optimized-jpeg/    # Web-ready photography
+    ├── optimized/gfx/     # Transparent, optimized PNG artwork
+    ├── leon-mark.svg      # Browser tab icon
+    └── readme-cover.svg   # Repository cover artwork
+```
+
+## Contact
+
+Find Leon on [GitHub](https://github.com/xyzleonn) or say hello on Discord: **sovair**.

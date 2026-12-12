@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#e9e9e6" />
+    <meta
+      name="description"
+      content="Leon is a Cologne-based creative developer exploring thoughtful interfaces, visual design, and useful digital products."
+    />
+    <meta property="og:title" content="Leon — Creative Developer" />
+    <link rel="icon" type="image/svg+xml" href="./assets/leon-mark.svg" />
+    <meta
+      property="og:description"
+      content="Design-minded, frontend-focused, always curious."
+    />
+    <title>Leon — Creative Developer</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./script.js" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="#top" aria-label="Leon, home"><span class="pixel-logo" aria-hidden="true">✳</span>leon<span>.</span></a>
+      <nav class="navigation" aria-label="Main navigation">
+        <a href="#work">Selected work</a>
+        <a href="./photography/">Photography</a>
+        <a href="./vibecoding/">Vibecoding</a>
+        <a href="./gfx/">GFX</a>
+        <a href="#about">About</a>
+      </nav>
+      <a class="availability" href="#contact">Connect <span aria-hidden="true">→</span></a>
+    </header>
+
+    <main id="main">
+      <section class="hero page-shell" id="top" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="eyebrow-line"></span> Independent creative developer · Cologne, DE</p>
+          <h1 id="hero-title">Leon — shaping<br />digital artifacts,<br />with feeling.</h1>
+          <div class="hero-bottom">
+            <p class="hero-description">
+              20-year-old designer and creative developer in Cologne. Exploring UI, photography, GFX and the space where code gets creative.
+            </p>
+            <a class="round-link" href="#work" aria-label="Explore selected work">
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="hero-art" role="img" aria-label="Abstract polished chrome form floating on a soft stone surface">
+          <div class="art-grain"></div>
+          <div class="orb orb-back"></div>
+          <svg class="chrome-mark" viewBox="0 0 360 360" aria-hidden="true">
+            <defs>
+              <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0" stop-color="#fff" />
+                <stop offset=".18" stop-color="#a8bed2" />
+                <stop offset=".36" stop-color="#eff6ff" />
+                <stop offset=".52" stop-color="#526a82" />
+                <stop offset=".72" stop-color="#d5e7f7" />
+                <stop offset="1" stop-color="#627e9b" />
+              </linearGradient>
+              <linearGradient id="chromeEdge" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#fff" stop-opacity=".95" />
+                <stop offset=".45" stop-color="#7c98b2" stop-opacity=".45" />
+                <stop offset="1" stop-color="#eff7ff" stop-opacity=".85" />
+              </linearGradient>
+              <filter id="softShadow" x="-40%" y="-40%" width="180%" height="180%">
+                <feGaussianBlur in="SourceAlpha" stdDeviation="13" />
+                <feOffset dy="18" />
+                <feComponentTransfer><feFuncA type="linear" slope=".28" /></feComponentTransfer>
+                <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+              </filter>
+            </defs>
+            <g filter="url(#softShadow)" transform="rotate(-8 180 180)">
+              <path d="M65 62h72v35h38v36h-35v36h-38v37H65v-38h37v-36h36v-35h-73zM223 62h72v72h-37v36h-36v36h-38v-37h37v-36h35v-35h-33zM65 225h37v-35h37v37h36v36h35v37h-72v-35h-37v-37H65zM223 225h35v-37h37v37h-35v37h-37v35h-72v-37h72z" fill="url(#chrome)" stroke="url(#chromeEdge)" stroke-width="5" stroke-linejoin="round" />
+              <path d="M76 72h51v15H91v38H76zM233 72h51v51h-15V87h-36zM76 233h15v36h36v15H76zM269 233h15v51h-51v-15h36z" fill="none" stroke="#f8fcff" stroke-opacity=".48" stroke-width="2" />
+            </g>
+          </svg>
+          <span class="art-caption">Cologne, DE · 20 y/o<br />Photography · Vibe coding · GFX</span>
+          <span class="art-index">LEON / 001</span>
+        </div>
+      </section>
+
+      <section class="work-section page-shell" id="work" aria-labelledby="work-title">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow"><span class="eyebrow-line"></span> Selected work</p>
+            <h2 id="work-title">Things I’ve been<br class="mobile-break" /> making<span class="blue-dot">.</span></h2>
+          </div>
+          <p class="section-aside">A few experiments in making the digital world feel more considered.</p>
+        </div>
+
+        <div class="project-grid">
+          <a class="project-card project-card--kino reveal" href="https://github.com/xyzleonn/kinovault" target="_blank" rel="noreferrer">
+            <div class="project-art kino-art">
+              <div class="browser-frame">
+                <div class="browser-toolbar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-address"><span class="lock-mark">⌑</span> app.kinovault.workers.dev</span>
+                  <span class="browser-tools">↻　＋</span>
+                </div>
+                <div class="browser-viewport">
+                  <img
+                    src="./assets/kinovault-screen.png"
+                    alt="KinoVault entdecken: Filmempfehlungen und Watchlist in der dunklen Desktop-Oberfläche"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <span class="visual-note">01 — PRODUCT / 2026</span>
+            </div>
+            <div class="project-meta">
+              <div><h3>KinoVault</h3><p>A home for your next favorite film, series, or anime.</p></div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="tag-row"><span>Product design</span><span>React</span><span>TypeScript</span></div>
+          </a>
+
+          <a class="project-card project-card--lab reveal" href="https://github.com/xyzleonn/interface-lab" target="_blank" rel="noreferrer">
+            <div class="project-art lab-art">
+              <div class="browser-frame browser-frame--lab">
+                <div class="browser-toolbar" aria-hidden="true">
+                  <span class="browser-dots"><i></i><i></i><i></i></span>
+                  <span class="browser-address"><span class="lock-mark">⌑</span> interface-lab / workspace</span>
+                  <span class="browser-tools">↻　＋</span>
+                </div>
+                <div class="browser-viewport">
+                  <img
+                    src="./assets/interface-lab-main.png"
+                    alt="Interface Lab Übersicht mit Theme Studio, Component Playground und aktuellem Design-Theme"
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+              <span class="visual-note">02 — INTERFACE / 2026</span>
+            </div>
+            <div class="project-meta">
+              <div><h3>Interface Lab</h3><p>A little playground for themes, tokens, and reusable UI.</p></div>
+              <span class="project-arrow" aria-hidden="true">↗</span>
+            </div>
+            <div class="tag-row"><span>UI systems</span><span>Experiments</span><span>TypeScript</span></div>
+          </a>
+        </div>
+        <a class="text-link" href="https://github.com/xyzleonn?tab=repositories" target="_blank" rel="noreferrer">More on GitHub <span aria-hidden="true">↗</span></a>
+      </section>
+
+      <section class="about-section page-shell" id="about" aria-labelledby="about-title">
+        <div class="about-label">
+          <p class="eyebrow"><span class="eyebrow-line"></span> A little about me</p>
+          <span class="about-number">02 — 04</span>
+        </div>
+        <div class="about-main">
+          <h2 id="about-title">Curiosity is<br />part of the craft<span class="blue-dot">.</span></h2>
+          <div class="about-body">
+            <p>I’m Leon, a 20-year-old creative developer based in Cologne. I care about how software feels as much as how it works — from the first sketch to the smallest interaction.</p>
+            <p>My interests move between UI design, frontend development, photography, and visual experiments. I like learning by making, and making things that are genuinely useful.</p>
+          </div>
+          <div class="interest-list" aria-label="Areas of interest">
+            <span>Interface design</span><span>Frontend</span><span>Creative coding</span><span>Photography</span><span>Visual design</span>
+          </div>
+        </div>
+        <div class="about-object" aria-hidden="true">
+          <div class="object-ring object-ring-one"></div>
+          <div class="object-ring object-ring-two"></div>
+          <div class="object-core"></div>
+          <span>IN PROGRESS</span>
+        </div>
+      </section>
+
+      <section class="contact-section page-shell" id="contact" aria-labelledby="contact-title">
+        <p class="eyebrow"><span class="eyebrow-line"></span> The next good thing</p>
+        <div class="contact-content">
+          <h2 id="contact-title">Have something<br />in mind<span class="blue-dot">?</span></h2>
+          <div class="contact-actions">
+            <p>I’m always up for a thoughtful conversation, a new idea, or a project with a point of view.</p>
+            <a class="contact-button" href="https://github.com/xyzleonn" target="_blank" rel="noreferrer">Find me on GitHub <span aria-hidden="true">↗</span></a>
+            <button class="discord-button" type="button" data-copy-discord>Discord <span class="discord-handle">sovair</span><span class="copy-label">Copy handle</span></button>
+            <span class="copy-status" aria-live="polite"></span>
+          </div>
+        </div>
+        <div class="contact-orbit" aria-hidden="true"><span>✳</span></div>
+      </section>
+    </main>
+
+    <footer class="site-footer page-shell">
+      <a class="wordmark" href="#top">leon<span>.</span></a>
+      <span>Made with curiosity in Cologne.</span>
+      <a href="#top" class="back-top">Back to top ↑</a>
+      <span class="copyright">© <span data-year></span></span>
+    </footer>
+  </body>
+</html>
