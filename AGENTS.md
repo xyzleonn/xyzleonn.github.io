@@ -26,10 +26,12 @@ of truth for project preferences and hard-won gotchas. Global rules
    `@media (hover: none) and (pointer: coarse) and (max-width: …)` blocks.
    Desktop (`pointer: fine`) stays pixel-unchanged, even in narrow windows.
    Exception: genuinely width-driven features (the ≤640px dropdown menu).
-2. **No hover motion. Ever.** No zoom, lift, or translate on hover — it reads
-   as laggy. Hover feedback is colour/border only. (Press feedback
-   `scale(.985)` on contact buttons is fine.) Entrance/reveal animations on
-   load and scroll are wanted; hover-triggered movement is not.
+2. **Hover lifts are wanted — with one fatal exception.** Card/button hover
+   lifts (`translateY(-3px/-4px)`, arrow shift, browser-frame tilt) are part of
+   the feel; keep them. The exception: **never scale/transform images inside
+   the photography multi-column gallery** — Firefox/Zen fails to paint them
+   (black frames on hover). Hover feedback elsewhere is lift + colour/border.
+   (Press feedback `scale(.985)` on contact buttons is also fine.)
 3. **Pill shapes.** Site header is a pill; the Connect button and the mobile
    menu button use the same `border-radius: 999px` at every breakpoint.
 4. **Perceived load time ≈ 0.** Internal navigation must feel instant:
@@ -75,7 +77,9 @@ of truth for project preferences and hard-won gotchas. Global rules
   leaves hover transforms functional afterwards.
 - **Transforms on images inside CSS multi-column galleries paint black in
   Firefox/Zen.** The photography gallery uses `columns:` — never put
-  transform/hover-scale on `.photo-frame img`.
+  transform/hover-scale on `.photo-frame img`. This is the *only* place hover
+  motion is banned; removing hover lifts site-wide (done once, reverted) is
+  overcorrection the owner explicitly rejected.
 - **Subpages originally loaded no `script.js`** — any JS feature added only to
   the main page is silently dead on subpages. All four pages must include it.
 - **`overflow-x: hidden` on ancestors breaks `position: sticky`.**
