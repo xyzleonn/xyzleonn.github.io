@@ -52,32 +52,35 @@ if (menuButton && primaryNav) {
   });
 }
 
-// Page-transition fallback for browsers without cross-document View
-// Transitions: fade to the page colour, then navigate. Same-page anchors,
-// external links and modified clicks (new tab etc.) always behave normally.
+// Page transitions for internal navigation (main page <-> subpages).
+// Runs in every browser on purpose: cross-document View Transitions are
+// missing or unreliable in Firefox/Safari, and detecting them via
+// "startViewTransition" in document gives false positives there.
+// Same-page anchors, external links and modified clicks (new tab etc.)
+// always behave normally.
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-if (!("startViewTransition" in document) && !reduceMotion.matches) {
-  const overlay = document.createElement("div");
-  overlay.className = "page-transition-overlay";
-  overlay.setAttribute("aria-hidden", "true");
-  document.body.appendChild(overlay);
-
+if (!reduceMotion.matches) {
   const root = document.documentElement;
-  root.classList.add("page-entering");
-  requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove("page-entering")));
+  let navigating = false;
 
-  // Back/forward cache restores the page with the leaving class still on.
-  window.addEventListener("pageshow", () => root.classList.remove("page-leaving", "page-entering"));
+  // Back/forward cache restores the page with the leaving class still on;
+  // removing it transitions the body back to full opacity.
+  window.addEventListener("pageshow", () => root.classList.remove("page-leaving"));
 
   document.addEventListener("click", (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    if (navigating || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
     const link = event.target.closest("a[href]");
     if (!link || link.target === "_blank" || link.hasAttribute("download")) return;
     const url = new URL(link.href, location.href);
     if (url.origin !== location.origin) return;
     if (url.pathname === location.pathname && url.search === location.search) return;
+    navigating = true;
     event.preventDefault();
+    // Drop the enter animation first (its fill-mode would override the
+    // leaving opacity), flush styles, then start the fade-out transition.
+    root.classList.remove("page-enter");
+    void root.offsetWidth;
     root.classList.add("page-leaving");
-    setTimeout(() => { location.href = url.href; }, 220);
+    setTimeout(() => { location.href = url.href; }, 240);
   });
 }

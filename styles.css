@@ -571,36 +571,22 @@ body {
 
 /* Page transitions between the main page and the subpages (Photography,
    Vibecoding, GFX). Purpose: bridge the teleport of a full page load.
-   Browsers with cross-document View Transitions (Chrome, Safari 18+)
-   animate automatically via the opt-in below; the JS fallback in script.js
-   covers the rest. Duration stays under 300ms, transform/opacity only. */
-@view-transition { navigation: auto; }
-::view-transition-old(root), ::view-transition-new(root) {
-  animation-duration: .28s;
-  animation-timing-function: cubic-bezier(0.23, 1, 0.32, 1);
-}
-::view-transition-old(root) { animation-name: page-leave; }
-::view-transition-new(root) { animation-name: page-enter; }
-@keyframes page-leave {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(-6px); }
-}
-@keyframes page-enter {
+   Deliberately NOT based on cross-document View Transitions: Firefox and
+   Safari expose startViewTransition but do not animate cross-document
+   navigations, so that path silently did nothing. The JS in script.js
+   fades the body out on internal link clicks and navigates; the inline
+   head script adds .page-enter before first paint so the new page fades
+   in instead of flashing. 260ms, opacity/transform only. */
+body { transition: opacity .26s cubic-bezier(0.23, 1, 0.32, 1), transform .26s cubic-bezier(0.23, 1, 0.32, 1); }
+html.page-enter body { animation: page-in .3s cubic-bezier(0.23, 1, 0.32, 1) both; }
+html.page-leaving body { opacity: 0; transform: translateY(-6px); }
+@keyframes page-in {
   from { opacity: 0; transform: translateY(10px); }
   to { opacity: 1; transform: none; }
 }
-/* Fallback overlay (JS adds the element; hidden when JS/VT handles things). */
-.page-transition-overlay {
-  position: fixed; inset: 0; z-index: 60;
-  background: #0b0f11;
-  opacity: 0; pointer-events: none;
-  transition: opacity .24s cubic-bezier(0.23, 1, 0.32, 1);
-}
-html.page-entering .page-transition-overlay, html.page-leaving .page-transition-overlay { opacity: 1; }
-html.page-entering .page-transition-overlay { transition: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  @view-transition { navigation: none; }
-  ::view-transition-old(root), ::view-transition-new(root) { animation: none; }
-  .page-transition-overlay { display: none; }
+  body { transition: none; }
+  html.page-enter body { animation: none; }
+  html.page-leaving body { opacity: 1; transform: none; }
 }
