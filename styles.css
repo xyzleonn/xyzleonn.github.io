@@ -139,7 +139,6 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-orbit { position: absolute; right: 30%; top: -98px; width: 310px; height: 310px; border: 1px solid rgba(217,230,238,.1); border-radius: 50%; }
 .contact-orbit::before, .contact-orbit::after { content: ""; position: absolute; inset: 28px; border: 1px solid rgba(217,230,238,.08); border-radius: 50%; }
 .contact-orbit::after { inset: 63px; }
-.contact-orbit span { position: absolute; top: 32px; right: 34px; color: rgba(183,204,217,.35); font-size: 26px; }
 .site-footer { min-height: 90px; display: grid; grid-template-columns: 1fr 2fr 1fr auto; gap: 20px; align-items: center; color: #767b7d; font-size: 9px; }
 .site-footer .wordmark { color: var(--ink); font-size: 19px; }
 .site-footer .back-top { justify-self: end; }
@@ -243,7 +242,7 @@ body {
 .wordmark { display: inline-flex; align-items: center; gap: 0; color: #f0f3f4; font-size: 15px; letter-spacing: -.045em; }
 .wordmark .pixel-logo { margin-right: 7px; }
 .wordmark > span:last-child { color: #b7d0e2; }
-.pixel-logo { color: #b8d5ea !important; font-size: 20px; filter: drop-shadow(0 0 8px rgba(158,198,226,.5)); }
+.pixel-logo { display: block; width: 20px; height: 20px; flex: none; filter: drop-shadow(0 0 8px rgba(158,198,226,.5)); }
 .navigation { gap: clamp(13px, 2vw, 29px); }
 .navigation { justify-content: center; }
 .navigation a { color: #c0c6c9; font-size: 16px; }
@@ -372,7 +371,6 @@ body {
 .object-ring-one { animation: ring-morph 18s ease-in-out infinite alternate; }
 .object-ring-two { animation: ring-morph-inner 21s ease-in-out infinite alternate; }
 .object-core { animation: core-glow 5s ease-in-out infinite alternate; }
-.contact-orbit span { animation: orbit-mark 8s linear infinite; }
 
 .contact-button, .discord-button {
   border-radius: 9px;
@@ -397,14 +395,11 @@ body {
   from { box-shadow: 0 10px 24px rgba(67,91,113,.23); }
   to { box-shadow: 0 12px 30px rgba(111,157,191,.36); }
 }
-@keyframes orbit-mark {
-  to { transform: rotate(360deg); }
-}
 @media (hover: hover) and (pointer: fine) {
   .contact-button:hover, .discord-button:hover { transform: translateY(-1px); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .chrome-mark, .orb-back, .object-ring-one, .object-ring-two, .object-core, .contact-orbit span {
+  .chrome-mark, .orb-back, .object-ring-one, .object-ring-two, .object-core {
     animation: none;
   }
 }

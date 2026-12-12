@@ -63,7 +63,8 @@ Then open [http://localhost:4173](http://localhost:4173).
     ├── optimized-jpeg/    # JPEG fallbacks for photography
     ├── optimized/         # PNG fallbacks for GFX artwork
     ├── optimized-webp/    # Smaller WebP versions served to modern browsers
-    ├── leon-mark.svg      # Browser tab icon
+    ├── asterisk.svg       # Wordmark symbol (prevents emoji rendering)
+    ├── leon-mark.svg      # Browser tab icon (same symbol, bolder strokes)
     └── readme-cover.svg   # Repository cover artwork
 ```
 
