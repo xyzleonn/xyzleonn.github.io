@@ -227,7 +227,7 @@ body {
 .pixel-logo { display: block; width: 20px; height: 20px; flex: none; filter: drop-shadow(0 0 8px rgba(158,198,226,.5)); }
 .navigation { gap: clamp(13px, 2vw, 29px); }
 .navigation { justify-content: center; }
-.navigation a { color: #c0c6c9; font-size: 16px; }
+.navigation a { color: #c0c6c9; font-size: 15px; }
 .navigation a:hover, .navigation a:focus-visible { color: white; }
 .availability { padding: 9px 13px; border: 1px solid rgba(226,237,243,.14); border-radius: 8px; color: #edf1f3; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(151,183,205,.08)); box-shadow: inset 0 1px rgba(255,255,255,.08); font-size: 11px; }
 .availability span { color: #c9dceb; font-size: 13px; }
@@ -385,7 +385,7 @@ body {
 
 @media (max-width: 900px) {
   .navigation { gap: 13px; }
-  .navigation a { font-size: 13px; }
+  .navigation a { font-size: 12px; }
   .hero { min-height: 520px; }
   .hero-art { min-height: 360px; }
 }
@@ -395,7 +395,7 @@ body {
   .navigation a { display: none; }
   .navigation a:first-child, .navigation a:last-child { display: inline; }
   .wordmark { font-size: 20px; }
-  .navigation a { font-size: 12px; }
+  .navigation a { font-size: 11px; }
   .availability { padding: 7px 10px; font-size: 11px; }
   .availability span { font-size: 13px; }
   .hero { padding-top: 52px; gap: 24px; }
