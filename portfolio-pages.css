@@ -55,6 +55,7 @@
   .subpage-card { transition: transform .25s cubic-bezier(.23, 1, .32, 1), border-color .25s ease; }
   @media (hover: hover) and (pointer: fine) {
     .subpage-card:hover { transform: translateY(-3px); border-color: rgba(169,207,232,.4); }
-    .photo-frame:hover img { transform: scale(1.025); }
+    /* No img zoom on .photo-frame: scaling images inside a CSS multi-column
+       gallery makes Firefox/Zen skip painting them (black frames on hover). */
   }
 }

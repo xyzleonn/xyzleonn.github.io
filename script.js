@@ -10,10 +10,11 @@ const revealItems = document.querySelectorAll(".reveal");
 revealItems.forEach((item) => {
   const siblings = [...item.parentElement.children].filter((el) => el.classList.contains("reveal"));
   const index = Math.min(siblings.indexOf(item), 4);
-  item.style.setProperty("--reveal-delay", `${index * 140}ms`);
+  item.style.setProperty("--reveal-delay", `${index * 160}ms`);
 });
+let revealObserver = null;
 if ("IntersectionObserver" in window) {
-  const observer = new IntersectionObserver(
+  revealObserver = new IntersectionObserver(
     (entries, currentObserver) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
@@ -22,12 +23,22 @@ if ("IntersectionObserver" in window) {
         }
       });
     },
-    { threshold: 0.12 },
+    { threshold: 0.08 },
   );
-  revealItems.forEach((item) => observer.observe(item));
+  revealItems.forEach((item) => revealObserver.observe(item));
 } else {
   revealItems.forEach((item) => item.classList.add("is-visible"));
 }
+// Replay the build-up when a page is restored from the back/forward cache
+// or activated from a prerender — otherwise returning visitors never see it.
+const resetReveals = () => {
+  revealItems.forEach((item) => {
+    item.classList.remove("is-visible");
+    if (revealObserver) revealObserver.observe(item);
+  });
+};
+window.addEventListener("pageshow", (event) => { if (event.persisted) resetReveals(); });
+document.addEventListener("prerenderactivation", resetReveals);
 
 // Fade images in once decoded instead of popping when the bytes arrive.
 document.querySelectorAll("picture img").forEach((img) => {
