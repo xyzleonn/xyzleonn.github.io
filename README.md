@@ -60,8 +60,9 @@ Then open [http://localhost:4173](http://localhost:4173).
 └── assets/
     ├── photography/       # Original photographs
     ├── gfx/               # Original visual assets
-    ├── optimized-jpeg/    # Web-ready photography
-    ├── optimized/gfx/     # Transparent, optimized PNG artwork
+    ├── optimized-jpeg/    # JPEG fallbacks for photography
+    ├── optimized/         # PNG fallbacks for GFX artwork
+    ├── optimized-webp/    # Smaller WebP versions served to modern browsers
     ├── leon-mark.svg      # Browser tab icon
     └── readme-cover.svg   # Repository cover artwork
 ```

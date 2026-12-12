@@ -29,7 +29,7 @@ for (const page of pages) {
   const html = fs.readFileSync(path.join(root, page), "utf8");
 
   for (const [, attribute, reference] of html.matchAll(
-    /\b(href|src)="([^"]+)"/g,
+    /\b(href|src|srcset)="([^"]+)"/g,
   )) {
     checkLocalReference(page, reference, attribute);
   }
