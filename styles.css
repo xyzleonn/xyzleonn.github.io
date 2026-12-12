@@ -240,15 +240,15 @@ body {
   backdrop-filter: blur(18px);
   grid-template-columns: auto 1fr auto;
 }
-.wordmark { display: inline-flex; align-items: center; gap: 0; color: #f0f3f4; font-size: 15px; letter-spacing: -.045em; }
+.wordmark { display: inline-flex; align-items: center; gap: 0; color: #f0f3f4; font-size: 23px; letter-spacing: -.045em; }
 .wordmark .pixel-logo { margin-right: 7px; }
 .wordmark > span:last-child { color: #b7d0e2; }
 .pixel-logo { color: #b8d5ea !important; font-size: 20px; filter: drop-shadow(0 0 8px rgba(158,198,226,.5)); }
 .navigation { gap: clamp(13px, 2vw, 29px); }
 .navigation { justify-content: center; }
-.navigation a { color: #c0c6c9; font-size: 10px; }
+.navigation a { color: #c0c6c9; font-size: 15px; }
 .navigation a:hover, .navigation a:focus-visible { color: white; }
-.availability { padding: 9px 13px; border: 1px solid rgba(226,237,243,.14); border-radius: 8px; color: #edf1f3; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(151,183,205,.08)); box-shadow: inset 0 1px rgba(255,255,255,.08); }
+.availability { padding: 9px 13px; border: 1px solid rgba(226,237,243,.14); border-radius: 8px; color: #edf1f3; background: linear-gradient(135deg, rgba(255,255,255,.11), rgba(151,183,205,.08)); box-shadow: inset 0 1px rgba(255,255,255,.08); font-size: 16px; }
 .availability span { color: #c9dceb; font-size: 13px; }
 .hero { min-height: 610px; padding-top: 63px; padding-bottom: 65px; }
 .eyebrow { color: #9ca8ae; }
@@ -412,7 +412,7 @@ body {
 @media (max-width: 900px) {
   .site-header { width: calc(100% - 64px); }
   .navigation { gap: 13px; }
-  .navigation a { font-size: 9px; }
+  .navigation a { font-size: 12px; }
   .hero { min-height: 520px; }
   .hero-art { min-height: 360px; }
 }
@@ -421,8 +421,10 @@ body {
   .navigation { justify-content: end; gap: 13px; }
   .navigation a { display: none; }
   .navigation a:first-child, .navigation a:last-child { display: inline; }
-  .availability { padding: 7px 10px; font-size: 9px; }
-  .availability span { font-size: 11px; }
+  .wordmark { font-size: 20px; }
+  .navigation a { font-size: 11px; }
+  .availability { padding: 7px 10px; font-size: 11px; }
+  .availability span { font-size: 13px; }
   .hero { padding-top: 52px; gap: 24px; }
   .hero h1 { font-size: clamp(44px, 11vw, 61px); }
   .hero-art { min-height: 310px; }
