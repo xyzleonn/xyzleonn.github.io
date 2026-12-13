@@ -50,7 +50,15 @@ of truth for project preferences and hard-won gotchas. Global rules
   Screenshots are text-heavy, which is why this one breaks the ≤1200 rule —
   don't copy it to photos or art.
 - Design tokens: bg `#0b0f11`, accent blue `#a7c7df`/`#b8d5ea`, fonts Manrope +
-  DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`.
+  DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. Focus rings use
+  `--focus-ring` (`#527a9c` base, `#b8d5ea` in the dark layer) instead of a
+  literal colour, so the outline visible on screen is the one defined once.
+- **Machine-readable extras:** `site.webmanifest` (linked from all seven files,
+  root-absolute `/site.webmanifest`) with `icon-192.png`/`icon-512.png`
+  generated from `assets/leon-mark.svg`; `ProfilePage`/`Person` JSON-LD on
+  `index.html` only. No service worker on purpose — a SW would add cache
+  invalidation to a site that has none. Without one Chrome shows no install
+  prompt; "Add to Home Screen" still uses the manifest.
 - Fonts are **self-hosted** (`assets/fonts/`, OFL): `manrope-latin.woff2` (variable
   `wght` 200–800, one 24.5 kB file for every weight) and `dm-mono-400-latin.woff2`
   (static 400, 14.8 kB). Both are the exact latin-subset files Google Fonts served
@@ -197,6 +205,23 @@ of truth for project preferences and hard-won gotchas. Global rules
   covers `.photo-frame`, `.gfx-image-art` and `.browser-viewport` images. A new
   image container needs adding to one of those lists, or it pops in. The fade
   must stay off without JS (`html.js` scope) and off under reduced motion.
+- **Print needs three fixes, not just colours.** (1) `.js .reveal` sits at
+  opacity 0 until it is scrolled into view, so a printed subpage would lose every
+  section below the fold — the print block forces it visible. (2) A
+  `loading="lazy"` image that never entered the viewport is not requested, so it
+  prints as an empty frame; `script.js` promotes lazy images to eager on
+  `beforeprint`. (3) Body enter animation and dark panels (`.contact-section`,
+  `.kino-art`, `.browser-frame`, …) are flattened to white, otherwise the page
+  is only readable when "background graphics" is *off*. The print rules live in
+  `styles.css` and use `!important` because `portfolio-pages.css` loads after it.
+  Verify by copying `styles.css` with `@media print` flipped to `@media screen`
+  and loading that last — that is the only way to see print output in the
+  desktop browser, which cannot emulate the print medium.
+- **`site.webmanifest` is not versioned.** Browsers re-read it; there is no
+  `?v=` and `check-site.js` only requires the link to resolve. The icons are
+  drawn from the SVG geometry with Pillow (supersampled lines) — there is no
+  SVG rasteriser on this machine, and `cairosvg`/`sharp` are not worth adding
+  for two files.
 - **The phone figure is capped, not gridded.** `.case-figure--phone` sets a
   320 px (300 px ≤900) max width so a stacked full-width grid still renders the
   phone at phone proportions. Its `sizes` is a flat `320px` for the same reason —
@@ -213,3 +238,6 @@ of truth for project preferences and hard-won gotchas. Global rules
   check, so a fast image cannot miss its class).
 - Decorative loops (chrome float, orb drift, ring morph): keep, they are
   ambient, not hover.
+- Focus: `:focus-visible` only, `2px solid var(--focus-ring)`, offset 4px.
+  `main` inherits the skip-link target but draws no ring of its own.
+- Print: all motion off, reveals visible, lazy images promoted on `beforeprint`.

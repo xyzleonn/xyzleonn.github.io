@@ -77,6 +77,15 @@ document.querySelectorAll("picture img").forEach((img) => {
   if (img.complete) done();
 });
 
+// Printing lays out the whole document, but a lazy image that never entered the
+// viewport may still be unrequested when the print preview snapshot is taken —
+// it then prints as an empty frame. Promote them while the dialog is open.
+window.addEventListener("beforeprint", () => {
+  document.querySelectorAll('img[loading="lazy"]').forEach((img) => {
+    img.loading = "eager";
+  });
+});
+
 // Mobile dropdown menu (button/panel only rendered below 640px via CSS).
 const menuButton = document.querySelector(".menu-button");
 const primaryNav = document.querySelector(".navigation");

@@ -23,6 +23,7 @@
 :root {
   --mono: "DM Mono", ui-monospace, monospace;
   --sans: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --focus-ring: #527a9c;
   font-family: var(--sans);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
@@ -181,7 +182,10 @@ h1, h2, h3, p { margin-top: 0; }
 html.js .photo-frame img, html.js .gfx-image-art img, html.js .browser-viewport img { opacity: 0; transition: opacity .6s ease; }
 html.js .photo-frame img.img-loaded, html.js .gfx-image-art img.img-loaded, html.js .browser-viewport img.img-loaded { opacity: 1; }
 
-a:focus-visible, button:focus-visible { outline: 2px solid #527a9c; outline-offset: 4px; }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--focus-ring); outline-offset: 4px; }
+/* The skip link parks focus on <main>; a ring around the whole page reads as a
+   rendering bug. The jump itself is the feedback. */
+main:focus-visible { outline: none; }
 @media (max-width: 900px) {
   .page-shell { width: calc(100% - 64px); }
   .hero { padding: 74px 0; grid-template-columns: 1fr 1fr; gap: 14px; }
@@ -240,6 +244,7 @@ a:focus-visible, button:focus-visible { outline: 2px solid #527a9c; outline-offs
   --muted: #9aa2a6;
   --line: rgba(224, 234, 239, .13);
   --blue: #a7c7df;
+  --focus-ring: #b8d5ea;
 }
 body {
   color: var(--ink);
@@ -630,4 +635,44 @@ html.page-leaving body { opacity: 0; transform: translateY(-6px); }
   html.page-enter body { animation: none; }
   html.page-leaving body { opacity: 1; transform: none; }
   .js .reveal.is-visible { animation: none; }
+}
+
+/* Print. The site is a dark, animation-driven screen surface; on paper and in
+   "save as PDF" it has to become a document. Two traps make this more than a
+   colour swap: reveals sit at opacity 0 under html.js until they are scrolled
+   into view, so every section below the fold would print blank, and the body
+   enters through an animation whose fill-mode can still be mid-flight.
+   Blanket !important on purpose — these rules have to beat per-page colours in
+   portfolio-pages.css, which loads after this file. */
+@media print {
+  :root { color-scheme: light; }
+  body {
+    color: #111 !important;
+    background: #fff !important;
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  h1, h2, h3, p, li, dt, dd, a, span, code, figcaption { color: #111 !important; }
+  /* Chrome, not content: the sticky pill header, the skip link, the menu
+     button, hover affordances and the decorative hero illustration. */
+  .site-header, .skip-link, .availability, .menu-button, .round-link,
+  .hero-art, .subpage-footer, .project-arrow, .browser-toolbar { display: none !important; }
+  .js .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
+  .js img { opacity: 1 !important; }
+  .case-frame, .photo-frame, .gfx-image-art { background: #fff !important; border-color: #c8ccce !important; }
+  /* Dark panels survive only as ink. Flatten them so the page reads the same
+     whether or not the reader enables "background graphics". */
+  .contact-section, .project-art, .kino-art, .lab-art, .browser-frame,
+  .browser-viewport, .hero-art, .case-frame { background: #fff !important; box-shadow: none !important; }
+  .case-meta, .case-section, .project-card, figure, .photo-frame { break-inside: avoid; }
+  h1, h2, h3 { break-after: avoid; }
+  /* A printed page cannot be clicked: spell out where body links go. */
+  .case-section p a[href^="http"]::after,
+  .about-section a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 90%;
+    word-break: break-all;
+  }
 }
