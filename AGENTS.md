@@ -39,9 +39,16 @@ of truth for project preferences and hard-won gotchas. Global rules
   `work/kinovault/` stack full-width (`.case-shots` one column) with the phone
   capped by `.case-figure--phone` (320 px, 300 px ≤900), so `sizes` is
   `(max-width: 640px) calc(100vw - 42px), (max-width: 1352px) calc(100vw - 112px),
-  1240px` for the wide shot and a flat `320px` for the phone; `.case-pair` on
+  1200px` for the wide shot and a flat `320px` for the phone; `.case-pair` on
   `work/interface-lab/` is `calc(50vw - 67px)` (609 px cap) and `100vw - 42px`
   below 640. Changing a grid means recomputing these.
+- **The wide hero carries retina variants (480/800/1200/1800/2400).** It renders
+  up to 1240 px, so 1× desktops want 1200–1240 and 2× wants ~2480. The `sizes`
+  cap stays at `1200px` on purpose: a truthful `1240px` would make every 1×
+  desktop pick the 1800w file (+57 kB) to cover a 3% shortfall. 150% scaling
+  (Windows default) lands on 1800, 200% on 2400 (195 kB, lazily loaded).
+  Screenshots are text-heavy, which is why this one breaks the ≤1200 rule —
+  don't copy it to photos or art.
 - Design tokens: bg `#0b0f11`, accent blue `#a7c7df`/`#b8d5ea`, fonts Manrope +
   DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`.
 - Fonts are **self-hosted** (`assets/fonts/`, OFL): `manrope-latin.woff2` (variable
@@ -87,6 +94,8 @@ of truth for project preferences and hard-won gotchas. Global rules
    paletted (`-type PaletteAlpha -colors 256`) — ~90% smaller, alpha preserved.
    Originals in `assets/photography|gfx` stay untouched; only the
    `assets/optimized*` derivatives get resized/recompressed.
+   **One exception:** the full-width case-study hero (KinoVault discovery)
+   ships `-1800` and `-2400` retina variants; see the imagery note below.
 7. **Commit and push after every fix** (user expects live deployment, ~1 min
    via GitHub Pages). Imperative English commit messages, e.g.
    `Fix black hover frames and restore staggered card reveals`.
