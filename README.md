@@ -38,7 +38,8 @@ From the repository root, start a small local server:
 python3 -m http.server 4173
 ```
 
-Check internal links, local assets, image attributes, and social metadata with:
+Check internal links, local assets, image attributes, social metadata, cache
+versions, header parity, and the sitemap with:
 
 ```bash
 node scripts/check-site.js
@@ -51,6 +52,9 @@ Then open [http://localhost:4173](http://localhost:4173).
 ```text
 .
 ├── index.html
+├── 404.html             # Served for any missing URL (root-absolute paths)
+├── robots.txt
+├── sitemap.xml
 ├── styles.css
 ├── portfolio-pages.css
 ├── script.js

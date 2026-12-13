@@ -16,7 +16,12 @@ of truth for project preferences and hard-won gotchas. Global rules
   **Cascade order is load-bearing.** Appended blocks at the end win over
   earlier same-specificity rules. Read the relevant layer fully before editing.
 - Verify with `node scripts/check-site.js` (link/asset integrity, image
-  metadata). Serve locally with `python3 -m http.server 8765` for browser tests.
+  metadata, cache-version parity, header parity, sitemap/robots). Serve
+  locally with `python3 -m http.server 8765` for browser tests.
+- `404.html`, `robots.txt` and `sitemap.xml` are part of the deploy. GitHub
+  Pages serves `404.html` for every missing URL depth, so that file uses
+  root-absolute URLs (`/styles.css`, `/photography/`); relative ones resolve
+  against the missing path and break.
 - Design tokens: bg `#0b0f11`, accent blue `#a7c7df`/`#b8d5ea`, fonts Manrope +
   DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`.
 
@@ -57,7 +62,9 @@ of truth for project preferences and hard-won gotchas. Global rules
 2. Minimal targeted diff. Shared markup → all four pages. Keep touch gating.
 3. Bump cache versions on **all** pages: `styles.css?v=N`, `script.js?v=N`,
    `portfolio-pages.css?v=N`, icons `?v=N` (whenever that asset changed).
-4. Run `node scripts/check-site.js`.
+4. Run `node scripts/check-site.js` — it now also fails on cache-version
+   drift, a page without `script.js`, header markup that differs from
+   `index.html`, sitemap/robots mistakes, and relative URLs in `404.html`.
 5. Browser-test locally: desktop unchanged, JS toggles/transitions work.
    Note: the in-app/desktop browser is `pointer: fine` — touch media queries
    cannot be visually tested there; verify via CSSOM/`matchMedia` evaluation
@@ -103,6 +110,11 @@ of truth for project preferences and hard-won gotchas. Global rules
   under `html.js`, and the inline head script adds `.js` + `.page-enter`
   before first paint, so a JS failure can never blank the page (the enter
   animation also ends at opacity 1 via its fill mode).
+- **`404.html` is served for any missing URL depth.** Relative asset paths
+  resolve against the missing path (so `/foo/bar/` would look for
+  `/foo/bar/assets/…`). Keep every internal reference in that file
+  root-absolute — `check-site.js` enforces it. It also carries
+  `<meta name="robots" content="noindex">` and stays out of the sitemap.
 
 ## Current motion/behaviour inventory
 
