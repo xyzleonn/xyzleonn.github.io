@@ -136,6 +136,13 @@ of truth for project preferences and hard-won gotchas. Global rules
   adding `.page-leaving`, otherwise the exit fade never starts.
 - **BFCache/prerender restores skip the build-up.** Reveals reset on
   `pageshow` (persisted) and `prerenderactivation`; keep that wiring.
+- **Jump scrolls deliver no intersection change.** Dragging the scrollbar, End,
+  a restored scroll position or a programmatic jump can move from before a
+  section to after it, so IntersectionObserver never reports it and the section
+  stays transparent above the viewport (blank gaps when scrolling back). The
+  reveal setup in `script.js` therefore sweeps on load and on scroll, reveals
+  anything whose bottom edge is above the viewport, and detaches the listener
+  once nothing is pending. Keep the sweep when touching the reveal code.
 - **`sizes` is hand-computed from the grid CSS.** The values in
   `photography/index.html` (`calc(50vw - 24.5px)` / `calc(33.33vw - 46.7px)` /
   `404px`) and `gfx/index.html` (`calc(100vw - 76px)` / `284px` /
@@ -186,7 +193,9 @@ of truth for project preferences and hard-won gotchas. Global rules
 
 - Page transitions: body fade-out 260ms (navigate at 140ms), enter 300ms;
   skipped entirely under `prefers-reduced-motion`.
-- Reveal: `@keyframes reveal-in`, 800ms, delay `--reveal-delay` (160ms steps).
-- Images: fade-in 600ms on `img-loaded` (load/error listener in `script.js`).
+- Reveal: `@keyframes reveal-in`, 800ms, delay `--reveal-delay` (160ms steps);
+  sections skipped by a jump scroll are revealed by the scroll sweep.
+- Images: fade-in 600ms on `img-loaded` (listeners attach before the `complete`
+  check, so a fast image cannot miss its class).
 - Decorative loops (chrome float, orb drift, ring morph): keep, they are
   ambient, not hover.

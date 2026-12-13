@@ -40,14 +40,41 @@ const resetReveals = () => {
 window.addEventListener("pageshow", (event) => { if (event.persisted) resetReveals(); });
 document.addEventListener("prerenderactivation", resetReveals);
 
+// A jump scroll (dragged scrollbar, End, restored position) can skip over
+// reveal sections: they never intersect, so they stay transparent above the
+// viewport. Sweep anything whose bottom edge is already above the viewport and
+// keep the observer for everything below. Detaches itself once nothing is left.
+let rescueQueued = false;
+const rescueReveals = () => {
+  rescueQueued = false;
+  let pending = 0;
+  for (const item of revealItems) {
+    if (item.classList.contains("is-visible")) continue;
+    if (item.getBoundingClientRect().bottom < 0) {
+      item.classList.add("is-visible");
+      if (revealObserver) revealObserver.unobserve(item);
+    } else {
+      pending += 1;
+    }
+  }
+  if (pending === 0) window.removeEventListener("scroll", queueRescue);
+};
+const queueRescue = () => {
+  if (rescueQueued) return;
+  rescueQueued = true;
+  requestAnimationFrame(rescueReveals);
+};
+window.addEventListener("scroll", queueRescue, { passive: true });
+rescueReveals();
+
 // Fade images in once decoded instead of popping when the bytes arrive.
 document.querySelectorAll("picture img").forEach((img) => {
   const done = () => img.classList.add("img-loaded");
+  // Listen before checking `complete`: an image that finished loading between
+  // the check and the listener attachment would otherwise stay invisible.
+  img.addEventListener("load", done, { once: true });
+  img.addEventListener("error", done, { once: true });
   if (img.complete) done();
-  else {
-    img.addEventListener("load", done, { once: true });
-    img.addEventListener("error", done, { once: true });
-  }
 });
 
 // Mobile dropdown menu (button/panel only rendered below 640px via CSS).
