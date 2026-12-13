@@ -77,6 +77,14 @@
 .case-next { color: #dbe5ea; border-bottom: 1px solid rgba(167,199,223,.35); }
 .case-shots { display: grid; gap: 18px; margin-top: 26px; }
 .case-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+/* Desktop and phone side by side. The desktop shot gives up the width it does
+   not need so the phone keeps its own 280px column instead of being squeezed
+   or pushed below the fold; the two bottoms land within ~120px of each other
+   at the 1240px shell. Below 900px the pair stacks again. */
+@media (min-width: 901px) {
+  .case-shots--duo { grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; align-items: start; }
+  .case-shots--duo .case-figure--phone { max-width: 280px; }
+}
 .case-figure { margin: 0; }
 /* A phone shot spans the full width in a stacked layout; cap it so the aspect
    ratio stays phone-like instead of a 348px-wide slab. */
