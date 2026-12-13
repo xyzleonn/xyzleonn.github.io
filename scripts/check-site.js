@@ -42,7 +42,12 @@ for (const page of pages) {
   for (const [, attribute, reference] of html.matchAll(
     /\b(href|src|srcset)="([^"]+)"/g,
   )) {
-    checkLocalReference(page, reference, attribute);
+    // A srcset holds several candidates; each one has to resolve on its own.
+    const candidates = attribute === "srcset" ? reference.split(",") : [reference];
+    for (const candidate of candidates) {
+      const url = candidate.trim().split(/\s+/)[0];
+      if (url) checkLocalReference(page, url, attribute);
+    }
   }
 
   for (const [image] of html.matchAll(/<img\b[^>]*>/gs)) {

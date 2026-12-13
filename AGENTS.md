@@ -42,16 +42,22 @@ of truth for project preferences and hard-won gotchas. Global rules
 4. **Perceived load time ≈ 0.** Internal navigation must feel instant:
    speculation-rules prerender/prefetch (Chrome) + JS prefetch on
    hover/focus/touch (everywhere else), including warming the target page's
-   first images. Skip prefetch on `saveData` / 2G.
+   first **three** images at their smallest variant (~230 KB total, not the
+   1.5 MB the old every-srcset-entry warm-up pulled). Skip prefetch on
+   `saveData` / 2G.
 5. **Showcase containers build up slowly and staggered.** Cards/frames fade+
    rise in sequence: 160ms steps (cap index 4), 800ms ease-out. Images fade
    in over 600ms once decoded — never pop.
 6. **Lightweight without compromise.** Images sized to display (≤1200px,
-   WebP q78 / JPEG q82). Transparent GFX PNG fallbacks are paletted
-   (`-type PaletteAlpha -colors 256`) — ~90% smaller, alpha preserved, and
-   only ever loaded by browsers without WebP. Originals in
-   `assets/photography|gfx` stay untouched; only the `assets/optimized*`
-   derivatives get resized/recompressed.
+   WebP q78 / JPEG q82). Every WebP derivative also ships `-480` and `-800`
+   width variants (`<source srcset="…-480.webp 480w, …-800.webp 800w, ….webp
+   1200w" sizes="…">`), generated from the `assets/optimized*` files — never
+   from the originals — with Pillow (`LANCZOS`, WebP q78, `method=6`, alpha
+   preserved). Only the WebP `<source>` gets a `srcset`; the JPEG/PNG `<img>`
+   fallback stays a single full-size file. Transparent GFX PNG fallbacks are
+   paletted (`-type PaletteAlpha -colors 256`) — ~90% smaller, alpha preserved.
+   Originals in `assets/photography|gfx` stay untouched; only the
+   `assets/optimized*` derivatives get resized/recompressed.
 7. **Commit and push after every fix** (user expects live deployment, ~1 min
    via GitHub Pages). Imperative English commit messages, e.g.
    `Fix black hover frames and restore staggered card reveals`.
@@ -99,6 +105,16 @@ of truth for project preferences and hard-won gotchas. Global rules
   adding `.page-leaving`, otherwise the exit fade never starts.
 - **BFCache/prerender restores skip the build-up.** Reveals reset on
   `pageshow` (persisted) and `prerenderactivation`; keep that wiring.
+- **`sizes` is hand-computed from the grid CSS.** The values in
+  `photography/index.html` (`calc(50vw - 24.5px)` / `calc(33.33vw - 46.7px)` /
+  `404px`) and `gfx/index.html` (`calc(100vw - 76px)` / `284px` /
+  `calc(50vw - 101px)` / `364px`) mirror the column counts, gaps, shell width
+  and the 18px art padding. Changing `.photo-gallery`, `.subpage-grid`,
+  `.subpage-main` widths or the `.gfx-image-art` height means recomputing them
+  — an outdated `sizes` silently serves the wrong variant.
+- **`check-site.js` splits `srcset` candidates** before resolving them; a
+  multi-candidate `srcset` used to look like one broken path. Keep the split
+  when touching that loop.
 - **Legacy icon cache.** A green legacy favicon survived in iOS Safari's cache
   long after the asset changed. Icons were regenerated from the SVG mark;
   always bump icon `?v=` when they change (see README).

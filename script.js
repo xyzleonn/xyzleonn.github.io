@@ -96,22 +96,38 @@ const prefetchPage = (link) => {
   fetch(url.href, { credentials: "same-origin" })
     .then((res) => res.text())
     .then((html) => {
-      // Warm the target page's first images too, so they are decoded (or
-      // nearly) by the time the staggered reveal reaches them.
-      const seen = new Set();
-      for (const match of html.matchAll(/(?:src|srcset)="([^"]+)"/gi)) {
-        for (const part of match[1].split(",")) {
-          const raw = part.trim().split(/\s+/)[0];
-          if (!raw || !raw.includes("/assets/") || !/\.(webp|jpe?g|png)(\?|$)/i.test(raw)) continue;
-          const imgUrl = new URL(raw, url).href;
-          if (seen.has(imgUrl)) continue;
-          seen.add(imgUrl);
-          if (seen.size > 6) return;
-          const warm = new Image();
-          warm.decoding = "async";
-          if ("fetchPriority" in warm) warm.fetchPriority = "low";
-          warm.src = imgUrl;
+      // Warm the target page's first images so they are decoded (or nearly) by
+      // the time the staggered reveal reaches them. One candidate per picture —
+      // the smallest width-limited variant — and at most three pictures. The
+      // old version pulled every srcset entry of six images (1.5 MB on the
+      // photography page) just to save a few hundred milliseconds. Warming the
+      // 2x variant instead would cost ~380 KB per hover, more than the whole
+      // phone page; a 2x desktop simply fetches its 800px file after the
+      // (prefetched) navigation and the 600ms image fade covers it.
+      const picks = [];
+      for (const [, block] of html.matchAll(/<picture>([\s\S]*?)<\/picture>/gi)) {
+        const source = block.match(/<source[^>]*srcset="([^"]+)"/i);
+        const img = block.match(/<img[^>]*src="([^"]+)"/i);
+        const listed = source ? source[1].split(",") : img ? [img[1]] : [];
+        let best = null;
+        for (const part of listed) {
+          const [raw, descriptor] = part.trim().split(/\s+/);
+          if (!raw) continue;
+          const width = descriptor && descriptor.endsWith("w") ? Number(descriptor.slice(0, -1)) : 0;
+          if (!best || Math.abs(width - 480) < Math.abs(best.width - 480)) best = { raw, width };
         }
+        if (best) picks.push(best.raw);
+        if (picks.length === 3) break;
+      }
+      const seen = new Set();
+      for (const raw of picks) {
+        const imgUrl = new URL(raw, url).href;
+        if (seen.has(imgUrl)) continue;
+        seen.add(imgUrl);
+        const warm = new Image();
+        warm.decoding = "async";
+        if ("fetchPriority" in warm) warm.fetchPriority = "low";
+        warm.src = imgUrl;
       }
     })
     .catch(() => prefetched.delete(url.href));

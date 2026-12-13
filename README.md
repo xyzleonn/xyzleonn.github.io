@@ -66,7 +66,7 @@ Then open [http://localhost:4173](http://localhost:4173).
     ├── gfx/               # Original visual assets
     ├── optimized-jpeg/    # JPEG fallbacks for photography
     ├── optimized/         # PNG fallbacks for GFX artwork
-    ├── optimized-webp/    # Smaller WebP versions served to modern browsers
+    ├── optimized-webp/    # WebP (1200px) plus -480/-800 width variants
     ├── asterisk.svg       # Wordmark symbol (prevents emoji rendering)
     ├── leon-mark.svg      # Browser tab icon (same symbol, bolder strokes)
     ├── favicon-32.png     # Raster tab icon for browsers without SVG support
