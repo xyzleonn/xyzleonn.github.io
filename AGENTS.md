@@ -35,13 +35,16 @@ of truth for project preferences and hard-won gotchas. Global rules
   downscaled to ≤1200 px and stored as `assets/optimized-webp/work/<name>.webp`
   (plus `-800`/`-480`; phone shots `-320`) and
   `assets/optimized-jpeg/work/<name>.jpg`. Figures use `<picture>` so the hover
-  prefetch warms the smallest candidate. Layouts: screenshots on
-  `work/kinovault/` stack full-width (`.case-shots` one column) with the phone
-  capped by `.case-figure--phone` (320 px, 300 px ≤900), so `sizes` is
-  `(max-width: 640px) calc(100vw - 42px), (max-width: 1352px) calc(100vw - 112px),
-  1200px` for the wide shot and a flat `320px` for the phone; `.case-pair` on
-  `work/interface-lab/` is `calc(50vw - 67px)` (609 px cap) and `100vw - 42px`
-  below 640. Changing a grid means recomputing these.
+  prefetch warms the smallest candidate. Layouts: `work/kinovault/` pairs the
+  desktop and phone shots side by side above 900 px (`.case-shots--duo`:
+  `minmax(0, 1fr) 280px`, 24 px gap), with the desktop capped at 936 px, so its
+  `sizes` is `(max-width: 640px) calc(100vw - 42px), (max-width: 900px)
+  calc(100vw - 112px), (max-width: 1352px) calc(100vw - 416px), 936px` and the
+  phone's is `(max-width: 900px) 300px, 280px`. Below 900 the duo stacks, the
+  phone cap is 300 px, and the desktop uses `100vw - 112px`. The base
+  `.case-figure--phone` cap is 320 px. `.case-pair` on `work/interface-lab/` is
+  `calc(50vw - 67px)` (609 px cap) and `100vw - 42px` below 640. Changing a grid
+  means recomputing these.
 - **The wide hero carries retina variants (480/800/1200/1800/2400).** It renders
   up to 1240 px, so 1× desktops want 1200–1240 and 2× wants ~2480. The `sizes`
   cap stays at `1200px` on purpose: a truthful `1240px` would make every 1×
@@ -56,9 +59,11 @@ of truth for project preferences and hard-won gotchas. Global rules
 - **Machine-readable extras:** `site.webmanifest` (linked from all seven files,
   root-absolute `/site.webmanifest`) with `icon-192.png`/`icon-512.png`
   generated from `assets/leon-mark.svg`; `ProfilePage`/`Person` JSON-LD on
-  `index.html` only. No service worker on purpose — a SW would add cache
-  invalidation to a site that has none. Without one Chrome shows no install
-  prompt; "Add to Home Screen" still uses the manifest.
+  `index.html` only. `icon-maskable-512.png` is the adaptive-icon variant, drawn
+  at 82% so the X tips stay inside Android's 40% safe radius — the full-size
+  512 would clip them under a circular mask. No service worker on purpose — a
+  SW would add cache invalidation to a site that has none. Without one Chrome
+  shows no install prompt; "Add to Home Screen" still uses the manifest.
 - Fonts are **self-hosted** (`assets/fonts/`, OFL): `manrope-latin.woff2` (variable
   `wght` 200–800, one 24.5 kB file for every weight) and `dm-mono-400-latin.woff2`
   (static 400, 14.8 kB). Both are the exact latin-subset files Google Fonts served
@@ -222,11 +227,12 @@ of truth for project preferences and hard-won gotchas. Global rules
   drawn from the SVG geometry with Pillow (supersampled lines) — there is no
   SVG rasteriser on this machine, and `cairosvg`/`sharp` are not worth adding
   for two files.
-- **The phone figure is capped, not gridded.** `.case-figure--phone` sets a
+- **The phone figure is capped, not stretched.** `.case-figure--phone` sets a
   320 px (300 px ≤900) max width so a stacked full-width grid still renders the
-  phone at phone proportions. Its `sizes` is a flat `320px` for the same reason —
-  a `vw`-based `sizes` would make the browser download the 640w file for a
-  318 px slot and waste ~30 kB on every view.
+  phone at phone proportions; `.case-shots--duo` narrows that to its 280 px
+  column above 900. Its `sizes` mirrors both values (`(max-width: 900px) 300px,
+  280px`) — a `vw`-based `sizes` would make the browser download the 640w file
+  for a 318 px slot and waste ~30 kB on every view.
 
 ## Current motion/behaviour inventory
 
