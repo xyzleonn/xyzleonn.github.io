@@ -69,7 +69,7 @@ Then open [http://localhost:4173](http://localhost:4173).
     ├── gfx/               # Original visual assets
     ├── optimized-jpeg/    # JPEG fallbacks for photography and case studies
     ├── optimized/         # PNG fallbacks for GFX artwork
-    ├── optimized-webp/    # WebP (1200px) plus -480/-800 width variants
+    ├── optimized-webp/    # WebP at display widths (-480/-800, larger where a shot renders wide)
     ├── work/              # 1200×420 social cards for the case studies
     ├── fonts/             # Self-hosted Manrope (variable) + DM Mono 400, latin
     ├── asterisk.svg       # Wordmark symbol (prevents emoji rendering)
