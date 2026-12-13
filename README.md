@@ -21,7 +21,7 @@ Leon is a Cologne-based creative developer exploring the space between design an
 
 | Area | What’s inside |
 | --- | --- |
-| **Selected work** | KinoVault and Interface Lab |
+| **Selected work** | [KinoVault](https://xyzleonn.github.io/work/kinovault/) and [Interface Lab](https://xyzleonn.github.io/work/interface-lab/) |
 | **Photography** | A collection of moments, textures, and details |
 | **Vibecoding** | Small experiments and useful products built through curiosity |
 | **GFX** | Digital objects, typography, and visual studies |
@@ -61,12 +61,16 @@ Then open [http://localhost:4173](http://localhost:4173).
 ├── photography/
 ├── vibecoding/
 ├── gfx/
+├── work/
+│   ├── kinovault/       # Case study: product, five surfaces
+│   └── interface-lab/   # Case study: themes, tokens, components
 └── assets/
     ├── photography/       # Original photographs
     ├── gfx/               # Original visual assets
-    ├── optimized-jpeg/    # JPEG fallbacks for photography
+    ├── optimized-jpeg/    # JPEG fallbacks for photography and case studies
     ├── optimized/         # PNG fallbacks for GFX artwork
     ├── optimized-webp/    # WebP (1200px) plus -480/-800 width variants
+    ├── work/              # 1200×420 social cards for the case studies
     ├── fonts/             # Self-hosted Manrope (variable) + DM Mono 400, latin
     ├── asterisk.svg       # Wordmark symbol (prevents emoji rendering)
     ├── leon-mark.svg      # Browser tab icon (same symbol, bolder strokes)

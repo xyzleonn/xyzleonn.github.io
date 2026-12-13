@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0b0f11" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Case study: KinoVault, a watchlist and discovery app for films, series and anime across macOS, Windows, Android and iPhone." />
+    <link rel="icon" type="image/png" sizes="32x32" href="../../assets/favicon-32.png?v=3" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="../../assets/leon-mark.svg?v=3" />
+    <link rel="apple-touch-icon" sizes="180x180" href="../../assets/apple-touch-icon.png?v=3" />
+    <link rel="canonical" href="https://xyzleonn.github.io/work/kinovault/" />
+    <meta property="og:type" content="article" />
+    <meta property="og:site_name" content="Leon" />
+    <meta property="og:url" content="https://xyzleonn.github.io/work/kinovault/" />
+    <meta property="og:title" content="KinoVault — Case study · Leon" />
+    <meta property="og:description" content="A watchlist and discovery app for films, series and anime, shipped to desktop, Android and iPhone from one TypeScript codebase." />
+    <meta property="og:image" content="https://xyzleonn.github.io/assets/work/kinovault-social.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="420" />
+    <meta property="og:image:alt" content="KinoVault case study card: the discovery view beside the KinoVault wordmark." />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="KinoVault — Case study · Leon" />
+    <meta name="twitter:description" content="A watchlist and discovery app for films, series and anime, shipped to desktop, Android and iPhone from one TypeScript codebase." />
+    <meta name="twitter:image" content="https://xyzleonn.github.io/assets/work/kinovault-social.jpg" />
+    <title>KinoVault — Case study · Leon</title>
+    <link rel="preload" href="../../assets/fonts/manrope-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="../../assets/fonts/dm-mono-400-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="../../styles.css?v=16" />
+    <link rel="stylesheet" href="../../portfolio-pages.css?v=7" />
+    <script>document.documentElement.classList.add("page-enter", "js");</script>
+    <script type="speculationrules">{"prerender":[{"source":"list","urls":["/","/work/interface-lab/"],"eagerness":"moderate"}],"prefetch":[{"source":"list","urls":["/","/work/interface-lab/"],"eagerness":"eager"}]}</script>
+    <script src="../../script.js?v=9" defer></script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="wordmark" href="../../" aria-label="Leon, home"><img class="pixel-logo" src="../../assets/asterisk.svg" alt="" width="20" height="20" loading="eager" decoding="async" />leon<span>.</span></a>
+      <nav class="navigation" id="primary-navigation" aria-label="Main navigation">
+        <a href="../../#work">Selected work</a><a href="../../photography/">Photography</a><a href="../../vibecoding/">Vibecoding</a><a href="../../gfx/">GFX</a><a href="../../#about">About</a>
+      </nav>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="primary-navigation" aria-label="Open menu"><span class="menu-line" aria-hidden="true"></span><span class="menu-line" aria-hidden="true"></span></button>
+      <a class="availability" href="../../#contact">Connect <span aria-hidden="true">→</span></a>
+    </header>
+    <main id="main" class="subpage-main" tabindex="-1">
+      <section class="subpage-hero">
+        <p class="eyebrow"><span class="eyebrow-line"></span> Case study · Product</p>
+        <h1>KinoVault<span>.</span></h1>
+        <p class="subpage-intro">One watchlist for films, series and anime — synced across desktop, Android and iPhone, fed by the sources the lists already live in.</p>
+      </section>
+
+      <dl class="case-meta">
+        <div>
+          <dt>Role</dt>
+          <dd>Design &amp; development</dd>
+        </div>
+        <div>
+          <dt>Stack</dt>
+          <dd>React 19 · TypeScript · Electron · Capacitor · Cloudflare</dd>
+        </div>
+        <div>
+          <dt>Status</dt>
+          <dd>v1.6.3 · MIT</dd>
+        </div>
+        <div>
+          <dt>Links</dt>
+          <dd>
+            <a href="https://app.kinovault.workers.dev" target="_blank" rel="noreferrer">Live app <span aria-hidden="true">↗</span></a>
+            <a href="https://github.com/xyzleonn/kinovault" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+          </dd>
+        </div>
+      </dl>
+
+      <section class="case-section reveal" aria-labelledby="problem">
+        <p class="subpage-kicker" id="problem">01 — Problem</p>
+        <h2>A watchlist that lived in three places.</h2>
+        <p>Films sit in Letterboxd, anime in AniList, and release dates, ratings and watch-order guides somewhere else again. Deciding what to watch next meant checking several sites — and keeping two lists in step by hand.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="approach">
+        <p class="subpage-kicker" id="approach">02 — Approach</p>
+        <h2>Keep the sources, unify the surface.</h2>
+        <p>KinoVault does not ask for a migration: Letterboxd and AniList accounts stay in sync (or a Letterboxd export archive is imported), while discovery pages through JustWatch and AniList live — no personal API key required. Ratings from Letterboxd, IMDb, Rotten Tomatoes, Metacritic, AniList and TMDB sit next to each other, together with German streaming availability and release dates.</p>
+        <ul class="case-facts">
+          <li>Live-sync with Letterboxd and AniList, plus ZIP import of a Letterboxd export.</li>
+          <li>Multi-source ratings and production data on one screen, not six tabs.</li>
+          <li>Filler guides for long-running anime and franchise watch orders that check against your own library.</li>
+          <li>Release calendar with episode countdowns, a random picker with knockout mode, and a shortcut-driven AI search.</li>
+        </ul>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="process">
+        <p class="subpage-kicker" id="process">03 — Process</p>
+        <h2>One codebase, five ways to open it.</h2>
+        <p>Every surface is built from the same TypeScript sources: Electron packages the macOS (Apple Silicon) and Windows builds, Capacitor carries the Android APK, and the web app runs on Cloudflare Workers, where it also doubles as the iPhone and iPad PWA.</p>
+        <p>Watchlist, ratings, episode progress, Top 4 and custom lists stay in step through Cloudflare KV, paired by QR code, so a phone and a desktop share one library instead of two. The desktop builds check for their own updates.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="screens">
+        <p class="subpage-kicker" id="screens">04 — Screens</p>
+        <h2>Discovery, then the library.</h2>
+        <div class="case-shots case-duo">
+          <figure class="case-figure">
+            <div class="case-frame">
+              <picture>
+                <source type="image/webp" srcset="../../assets/optimized-webp/work/kinovault-discover-480.webp 480w, ../../assets/optimized-webp/work/kinovault-discover-800.webp 800w, ../../assets/optimized-webp/work/kinovault-discover.webp 1024w" sizes="(max-width: 640px) calc(100vw - 42px), (max-width: 900px) calc(100vw - 114px), (max-width: 1352px) calc(100vw - 452px), 900px" />
+                <img src="../../assets/optimized-jpeg/work/kinovault-discover.jpg" width="1024" height="982" alt="KinoVault discovery view with category tabs and a row of film posters showing Letterboxd and AniList ratings" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption>Discovery: category tabs, a spotlight card and poster rows with ratings from every connected source.</figcaption>
+          </figure>
+          <figure class="case-figure case-figure--phone">
+            <div class="case-frame">
+              <picture>
+                <source type="image/webp" srcset="../../assets/optimized-webp/work/kinovault-mobile.webp 473w" sizes="(max-width: 900px) 298px, 318px" />
+                <img src="../../assets/optimized-jpeg/work/kinovault-mobile.jpg" width="473" height="1024" alt="KinoVault on iPhone: a film spotlight card above a personalised recommendation row" loading="lazy" decoding="async" />
+              </picture>
+            </div>
+            <figcaption>iPhone PWA, paired to the desktop library by QR code.</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="limits">
+        <p class="subpage-kicker" id="limits">05 — Constraints</p>
+        <h2>What it deliberately is not.</h2>
+        <p>The desktop builds target Apple Silicon and x64 Windows; Android ships as an APK, so installing it is a manual step rather than a store download. On iPhone the app is a Safari PWA: installable from the browser and sharing the same web build as the desktop browser version. The source is MIT licensed and public.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="next">
+        <p class="subpage-kicker" id="next">Next</p>
+        <h2>Also in the work.</h2>
+        <p><a class="case-next" href="../interface-lab/">Interface Lab — a workspace for themes, tokens and components <span aria-hidden="true">↗</span></a></p>
+      </section>
+    </main>
+    <footer class="subpage-footer subpage-main"><a class="wordmark" href="../../">leon<span>.</span></a><a href="../../#work">All work ↑</a></footer>
+  </body>
+</html>
