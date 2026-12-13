@@ -7,10 +7,11 @@ of truth for project preferences and hard-won gotchas. Global rules
 ## Project facts
 
 - Static GitHub Pages site, repo `~/xyzleonn.github.io`, branch `main`, remote `origin`.
-- Pages: `index.html` + `photography/`, `vibecoding/`, `gfx/` subpages. All four
-  share `styles.css` and `script.js`; subpages additionally load
+- Pages: `index.html`, the `photography/`, `vibecoding/`, `gfx/` subpages, and the
+  two case studies `work/kinovault/`, `work/interface-lab/` (+ `404.html`). All
+  share `styles.css` and `script.js`; subpages and case studies additionally load
   `portfolio-pages.css`. Header markup is duplicated per page — a header change
-  means editing all four files.
+  means editing all six files plus `404.html`.
 - `styles.css` is layered: legacy base → dark glass theme (`:root` redefined
   ~line 195) → width media queries → touch blocks → page-transition block.
   **Cascade order is load-bearing.** Appended blocks at the end win over
@@ -22,6 +23,22 @@ of truth for project preferences and hard-won gotchas. Global rules
   Pages serves `404.html` for every missing URL depth, so that file uses
   root-absolute URLs (`/styles.css`, `/photography/`); relative ones resolve
   against the missing path and break.
+- **Case studies** (`work/<project>/`): same subpage shell (header, footer,
+  reveals, `portfolio-pages.css`), reachable **only through the project cards on
+  `index.html`** — the owner's call, so the main nav stays at five links and no
+  page gets an extra `aria-current`. Content is Problem → Approach → Process →
+  Screens → Constraints → Next, plus a `.case-meta` strip (role, stack, status,
+  links). Copy must be traceable to the project repos; **no invented metrics,
+  quotes or process claims**. Each page carries its own 1200×420 OG card in
+  `assets/work/<project>-social.jpg`.
+- **Case-study imagery:** screenshots come from the project repos, are
+  downscaled to ≤1200 px and stored as `assets/optimized-webp/work/<name>.webp`
+  (plus `-800`/`-480`) and `assets/optimized-jpeg/work/<name>.jpg`. Figures use
+  `<picture>` so the hover prefetch warms the 480w candidate. `sizes` mirrors the
+  case CSS: `.case-duo` is `1fr 320px` above 900px, so the wide shot is
+  `calc(100vw - 452px)` (900px cap) and the phone 318px; `.case-pair` is
+  `calc(50vw - 67px)` (609px cap); both go full width (`100vw - 42px`) below
+  640px. Changing the grid means recomputing these.
 - Design tokens: bg `#0b0f11`, accent blue `#a7c7df`/`#b8d5ea`, fonts Manrope +
   DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`.
 - Fonts are **self-hosted** (`assets/fonts/`, OFL): `manrope-latin.woff2` (variable
@@ -74,7 +91,8 @@ of truth for project preferences and hard-won gotchas. Global rules
 ## Workflow for every change
 
 1. `git status` + read the relevant CSS/HTML layers fully. Check `git log -3`.
-2. Minimal targeted diff. Shared markup → all four pages. Keep touch gating.
+2. Minimal targeted diff. Shared markup → all six pages (header exists six times
+   plus `404.html`). Keep touch gating.
 3. Bump cache versions on **all** pages: `styles.css?v=N`, `script.js?v=N`,
    `portfolio-pages.css?v=N`, icons `?v=N` (whenever that asset changed), font
    `?v=N` in **both** the `@font-face` source and the `<link rel="preload">` on
@@ -155,6 +173,14 @@ of truth for project preferences and hard-won gotchas. Global rules
 - **Font preloads must match the `@font-face` src exactly** (path *and* `?v=`).
   A drifted href warms a different URL, and the page downloads the font twice.
   `check-site.js` rejects preloads that are not declared in `styles.css`.
+- **Case-study figures carry their own fade rule** (`html.js .case-frame img` in
+  `portfolio-pages.css`) because the shared fade list in `styles.css` only
+  covers `.photo-frame`, `.gfx-image-art` and `.browser-viewport` images. A new
+  image container needs adding to one of those lists, or it pops in. The fade
+  must stay off without JS (`html.js` scope) and off under reduced motion.
+- **`.case-duo` changes column count at 900px, not 640px.** The `sizes`
+  breakpoints in both case-study pages mirror that 900px switch. Editing the
+  grid without the `sizes` silently serves a too-small variant.
 
 ## Current motion/behaviour inventory
 

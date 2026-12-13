@@ -7,6 +7,8 @@ const pages = [
   "photography/index.html",
   "vibecoding/index.html",
   "gfx/index.html",
+  "work/kinovault/index.html",
+  "work/interface-lab/index.html",
 ];
 // 404.html is served by GitHub Pages for every missing URL, so it has to carry
 // the same shell. It skips the per-page social metadata checks on purpose.
