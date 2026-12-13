@@ -79,9 +79,55 @@ for (const stylesheet of ["styles.css", "portfolio-pages.css"]) {
 
   for (const [, reference] of css.matchAll(/url\(["']?([^"')]+)["']?\)/g)) {
     if (/^(?:https?:|data:|#)/i.test(reference)) continue;
-    const target = path.resolve(path.dirname(path.join(root, stylesheet)), reference);
+    // Cache keys live in the query string; the file check needs the bare path.
+    const bare = reference.split(/[?#]/)[0];
+    const target = path.resolve(path.dirname(path.join(root, stylesheet)), bare);
     if (!target.startsWith(`${root}${path.sep}`) || !fs.existsSync(target)) {
       errors.push(`${stylesheet}: broken or out-of-root asset: ${reference}`);
+    }
+  }
+}
+
+// First-party only: every font is served from assets/fonts, never from a
+// third-party font CDN. The preload hints must point at faces that styles.css
+// actually declares, otherwise they warm a file the page never uses.
+const stylesheetSource = fs.readFileSync(path.join(root, "styles.css"), "utf8");
+const declaredFonts = new Set();
+for (const [, face] of stylesheetSource.matchAll(/@font-face\s*\{([^}]+)\}/g)) {
+  if (!/font-display:\s*swap/.test(face)) {
+    errors.push("styles.css: an @font-face is missing font-display: swap.");
+  }
+  const source = face.match(/url\("([^"]+\.woff2[^"]*)"\)/);
+  if (!source) {
+    errors.push("styles.css: an @font-face declares no woff2 source.");
+    continue;
+  }
+  declaredFonts.add(sitePath(source[1], "styles.css"));
+}
+
+for (const page of shellPages) {
+  const html = readPage(page);
+  for (const host of ["fonts.googleapis.com", "fonts.gstatic.com"]) {
+    if (html.includes(host)) {
+      errors.push(`${page}: still references ${host} — fonts must be self-hosted.`);
+    }
+  }
+
+  const preloads = [...html.matchAll(/<link\b[^>]*rel="preload"[^>]*>/g)].map(([tag]) => tag)
+    .filter((tag) => /as="font"/.test(tag));
+  if (!preloads.length) errors.push(`${page}: preloads no font file.`);
+  for (const tag of preloads) {
+    const href = (tag.match(/href="([^"]+)"/) || [])[1];
+    if (!href) {
+      errors.push(`${page}: a font preload has no href.`);
+    } else if (!declaredFonts.has(sitePath(href, page))) {
+      errors.push(`${page}: preloaded font is not declared in styles.css: ${href}`);
+    }
+    if (!/crossorigin/.test(tag)) {
+      errors.push(`${page}: font preload is missing crossorigin (fonts are CORS requests).`);
+    }
+    if (!/type="font\/woff2"/.test(tag)) {
+      errors.push(`${page}: font preload is missing type="font/woff2".`);
     }
   }
 }
@@ -192,6 +238,6 @@ if (errors.length) {
 } else {
   console.log(
     `Site check passed: ${pages.length} pages + 404 shell, local links/assets, image metadata, ` +
-      "social metadata, cache versions, header parity, sitemap and robots.",
+      "social metadata, cache versions, header parity, self-hosted fonts, sitemap and robots.",
   );
 }

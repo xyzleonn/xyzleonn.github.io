@@ -24,6 +24,15 @@ of truth for project preferences and hard-won gotchas. Global rules
   against the missing path and break.
 - Design tokens: bg `#0b0f11`, accent blue `#a7c7df`/`#b8d5ea`, fonts Manrope +
   DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`.
+- Fonts are **self-hosted** (`assets/fonts/`, OFL): `manrope-latin.woff2` (variable
+  `wght` 200–800, one 24.5 kB file for every weight) and `dm-mono-400-latin.woff2`
+  (static 400, 14.8 kB). Both are the exact latin-subset files Google Fonts served
+  before, so glyphs/metrics/`unicode-range` are unchanged; the `@font-face` block
+  lives at the top of `styles.css` instead of a separate `fonts.css` — no extra
+  request, and fonts version with `styles.css?v=`. Zero third-party requests.
+  `check-site.js` fails on any `fonts.googleapis.com`/`fonts.gstatic.com` reference,
+  on a font preload that `styles.css` does not declare, and on a missing
+  `font-display: swap`.
 
 ## Owner preferences (non-negotiable)
 
@@ -67,10 +76,14 @@ of truth for project preferences and hard-won gotchas. Global rules
 1. `git status` + read the relevant CSS/HTML layers fully. Check `git log -3`.
 2. Minimal targeted diff. Shared markup → all four pages. Keep touch gating.
 3. Bump cache versions on **all** pages: `styles.css?v=N`, `script.js?v=N`,
-   `portfolio-pages.css?v=N`, icons `?v=N` (whenever that asset changed).
+   `portfolio-pages.css?v=N`, icons `?v=N` (whenever that asset changed), font
+   `?v=N` in **both** the `@font-face` source and the `<link rel="preload">` on
+   every page (they must stay byte-identical, otherwise the browser downloads
+   the font twice).
 4. Run `node scripts/check-site.js` — it now also fails on cache-version
    drift, a page without `script.js`, header markup that differs from
-   `index.html`, sitemap/robots mistakes, and relative URLs in `404.html`.
+   `index.html`, sitemap/robots mistakes, relative URLs in `404.html`, and any
+   third-party font reference or undeclared font preload.
 5. Browser-test locally: desktop unchanged, JS toggles/transitions work.
    Note: the in-app/desktop browser is `pointer: fine` — touch media queries
    cannot be visually tested there; verify via CSSOM/`matchMedia` evaluation
@@ -131,6 +144,17 @@ of truth for project preferences and hard-won gotchas. Global rules
   `/foo/bar/assets/…`). Keep every internal reference in that file
   root-absolute — `check-site.js` enforces it. It also carries
   `<meta name="robots" content="noindex">` and stays out of the sitemap.
+
+- **The `font-weight: 400 800` range on Manrope is load-bearing.** The variable
+  file carries `wght` 200–800 with a 200 default; Google used to declare five
+  fixed faces (400–800), so the `font-weight: 300` on `.round-link span` (the ↓
+  glyph) resolved to 400. Widening the declaration to `200 800` silently renders
+  a *real* 300 there and thins the arrow. Only 400/500/600/800 are used by the
+  CSS; the old 700 face was dead weight and is gone. DM Mono ships 400 only —
+  its 500 face was never used.
+- **Font preloads must match the `@font-face` src exactly** (path *and* `?v=`).
+  A drifted href warms a different URL, and the page downloads the font twice.
+  `check-site.js` rejects preloads that are not declared in `styles.css`.
 
 ## Current motion/behaviour inventory
 

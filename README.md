@@ -28,7 +28,7 @@ Leon is a Cologne-based creative developer exploring the space between design an
 
 ## Built with
 
-This is a lightweight static site built with **HTML, CSS, and vanilla JavaScript**. It has no build step or runtime dependencies and is published with GitHub Pages.
+This is a lightweight static site built with **HTML, CSS, and vanilla JavaScript**. It has no build step or runtime dependencies and is published with GitHub Pages. Manrope and DM Mono are self-hosted (latin subsets, OFL) from `assets/fonts/`, so the site loads nothing from third-party origins.
 
 ## Run locally
 
@@ -39,7 +39,7 @@ python3 -m http.server 4173
 ```
 
 Check internal links, local assets, image attributes, social metadata, cache
-versions, header parity, and the sitemap with:
+versions, header parity, self-hosted fonts, and the sitemap with:
 
 ```bash
 node scripts/check-site.js
@@ -67,6 +67,7 @@ Then open [http://localhost:4173](http://localhost:4173).
     ├── optimized-jpeg/    # JPEG fallbacks for photography
     ├── optimized/         # PNG fallbacks for GFX artwork
     ├── optimized-webp/    # WebP (1200px) plus -480/-800 width variants
+    ├── fonts/             # Self-hosted Manrope (variable) + DM Mono 400, latin
     ├── asterisk.svg       # Wordmark symbol (prevents emoji rendering)
     ├── leon-mark.svg      # Browser tab icon (same symbol, bolder strokes)
     ├── favicon-32.png     # Raster tab icon for browsers without SVG support
