@@ -33,12 +33,15 @@ of truth for project preferences and hard-won gotchas. Global rules
   `assets/work/<project>-social.jpg`.
 - **Case-study imagery:** screenshots come from the project repos, are
   downscaled to ≤1200 px and stored as `assets/optimized-webp/work/<name>.webp`
-  (plus `-800`/`-480`) and `assets/optimized-jpeg/work/<name>.jpg`. Figures use
-  `<picture>` so the hover prefetch warms the 480w candidate. `sizes` mirrors the
-  case CSS: `.case-duo` is `1fr 320px` above 900px, so the wide shot is
-  `calc(100vw - 452px)` (900px cap) and the phone 318px; `.case-pair` is
-  `calc(50vw - 67px)` (609px cap); both go full width (`100vw - 42px`) below
-  640px. Changing the grid means recomputing these.
+  (plus `-800`/`-480`; phone shots `-320`) and
+  `assets/optimized-jpeg/work/<name>.jpg`. Figures use `<picture>` so the hover
+  prefetch warms the smallest candidate. Layouts: screenshots on
+  `work/kinovault/` stack full-width (`.case-shots` one column) with the phone
+  capped by `.case-figure--phone` (320 px, 300 px ≤900), so `sizes` is
+  `(max-width: 640px) calc(100vw - 42px), (max-width: 1352px) calc(100vw - 112px),
+  1240px` for the wide shot and a flat `320px` for the phone; `.case-pair` on
+  `work/interface-lab/` is `calc(50vw - 67px)` (609 px cap) and `100vw - 42px`
+  below 640. Changing a grid means recomputing these.
 - Design tokens: bg `#0b0f11`, accent blue `#a7c7df`/`#b8d5ea`, fonts Manrope +
   DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`.
 - Fonts are **self-hosted** (`assets/fonts/`, OFL): `manrope-latin.woff2` (variable
@@ -185,9 +188,11 @@ of truth for project preferences and hard-won gotchas. Global rules
   covers `.photo-frame`, `.gfx-image-art` and `.browser-viewport` images. A new
   image container needs adding to one of those lists, or it pops in. The fade
   must stay off without JS (`html.js` scope) and off under reduced motion.
-- **`.case-duo` changes column count at 900px, not 640px.** The `sizes`
-  breakpoints in both case-study pages mirror that 900px switch. Editing the
-  grid without the `sizes` silently serves a too-small variant.
+- **The phone figure is capped, not gridded.** `.case-figure--phone` sets a
+  320 px (300 px ≤900) max width so a stacked full-width grid still renders the
+  phone at phone proportions. Its `sizes` is a flat `320px` for the same reason —
+  a `vw`-based `sizes` would make the browser download the 640w file for a
+  318 px slot and waste ~30 kB on every view.
 
 ## Current motion/behaviour inventory
 

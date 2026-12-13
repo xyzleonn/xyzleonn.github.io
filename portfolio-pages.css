@@ -76,9 +76,11 @@
 .case-section code { padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.06); color: #c7d7df; font: 11px var(--mono); }
 .case-next { color: #dbe5ea; border-bottom: 1px solid rgba(167,199,223,.35); }
 .case-shots { display: grid; gap: 18px; margin-top: 26px; }
-.case-duo { grid-template-columns: minmax(0, 1fr) 320px; align-items: start; }
 .case-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .case-figure { margin: 0; }
+/* A phone shot spans the full width in a stacked layout; cap it so the aspect
+   ratio stays phone-like instead of a 348px-wide slab. */
+.case-figure--phone { max-width: 320px; }
 .case-frame { overflow: hidden; border: 1px solid rgba(221,235,243,.14); border-radius: 13px; background: #141b1f; }
 .case-frame img { display: block; width: 100%; height: auto; }
 .case-figure figcaption { margin-top: 11px; color: #8b969b; font: 10px/1.7 var(--mono); letter-spacing: .04em; }
@@ -92,8 +94,7 @@ html.js .case-frame img.img-loaded { opacity: 1; }
   html.js .case-frame img { opacity: 1; transition: none; }
 }
 @media (max-width: 900px) {
-  .case-duo { grid-template-columns: 1fr; }
-  .case-figure--phone .case-frame { max-width: 300px; }
+  .case-figure--phone { max-width: 300px; }
 }
 @media (max-width: 640px) {
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 22px 0; }
