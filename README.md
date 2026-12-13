@@ -58,6 +58,7 @@ Then open [http://localhost:4173](http://localhost:4173).
 ├── styles.css
 ├── portfolio-pages.css
 ├── script.js
+├── site.webmanifest
 ├── photography/
 ├── vibecoding/
 ├── gfx/
@@ -76,10 +77,16 @@ Then open [http://localhost:4173](http://localhost:4173).
     ├── leon-mark.svg      # Browser tab icon (same symbol, bolder strokes)
     ├── favicon-32.png     # Raster tab icon for browsers without SVG support
     ├── apple-touch-icon.png # Home screen icon for iOS
+    ├── icon-192.png       # Manifest icon, drawn from leon-mark.svg
+    ├── icon-512.png       # Manifest icon, also used as the maskable one
     └── readme-cover.svg   # Repository cover artwork
 ```
 
 All three icon links carry a `?v=` cache key. Bump it on every page when the icon artwork changes, so browsers drop the old favicon.
+
+`site.webmanifest` (linked from every page) carries the name, theme colour and the 192/512 icons, so "Add to Home Screen" on Android and iOS picks up the mark instead of a screenshot. There is deliberately no service worker: the site is a handful of static files and a service worker would only add cache invalidation. The home page also ships `ProfilePage`/`Person` JSON-LD.
+
+`styles.css` ends with a `@media print` block: white paper, dark ink, no sticky header, reveals forced visible and dark panels flattened, so a case study prints as a document rather than a screenshot of a dark app.
 
 ## Contact
 
