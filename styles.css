@@ -622,7 +622,7 @@ body {
 }
 
 /* Page transitions between the main page and the subpages (Photography,
-   Vibecoding, GFX). Purpose: bridge the teleport of a full page load.
+   GFX). Purpose: bridge the teleport of a full page load.
    Deliberately NOT based on cross-document View Transitions: Firefox and
    Safari expose startViewTransition but do not animate cross-document
    navigations, so that path silently did nothing. The JS in script.js

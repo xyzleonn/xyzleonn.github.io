@@ -4,7 +4,6 @@
   <p>
     <a href="https://xyzleonn.github.io/">Live portfolio</a>
     · <a href="https://xyzleonn.github.io/photography/">Photography</a>
-    · <a href="https://xyzleonn.github.io/vibecoding/">Vibecoding</a>
     · <a href="https://xyzleonn.github.io/gfx/">GFX</a>
   </p>
 
@@ -23,7 +22,6 @@ Leon is a Cologne-based creative developer exploring the space between design an
 | --- | --- |
 | **Selected work** | [KinoVault](https://xyzleonn.github.io/work/kinovault/) and [Interface Lab](https://xyzleonn.github.io/work/interface-lab/) |
 | **Photography** | A collection of moments, textures, and details |
-| **Vibecoding** | Small experiments and useful products built through curiosity |
 | **GFX** | Digital objects, typography, and visual studies |
 
 ## Built with
@@ -60,7 +58,6 @@ Then open [http://localhost:4173](http://localhost:4173).
 ├── script.js
 ├── site.webmanifest
 ├── photography/
-├── vibecoding/
 ├── gfx/
 ├── work/
 │   ├── kinovault/       # Case study: product, five surfaces
