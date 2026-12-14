@@ -28,7 +28,7 @@
     <title>KinoVault — Case study · Leon</title>
     <link rel="preload" href="../../assets/fonts/manrope-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../../assets/fonts/dm-mono-400-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../../styles.css?v=17" />
+    <link rel="stylesheet" href="../../styles.css?v=18" />
     <link rel="stylesheet" href="../../portfolio-pages.css?v=9" />
     <script>document.documentElement.classList.add("page-enter", "js");</script>
     <script type="speculationrules">{"prerender":[{"source":"list","urls":["/","/work/interface-lab/"],"eagerness":"moderate"}],"prefetch":[{"source":"list","urls":["/","/work/interface-lab/"],"eagerness":"eager"}]}</script>
@@ -73,33 +73,8 @@
         </div>
       </dl>
 
-      <section class="case-section reveal" aria-labelledby="problem">
-        <p class="subpage-kicker" id="problem">01 — Problem</p>
-        <h2>A watchlist that lived in three places.</h2>
-        <p>Films sit in Letterboxd, anime in AniList, and release dates, ratings and watch-order guides somewhere else again. Deciding what to watch next meant checking several sites — and keeping two lists in step by hand.</p>
-      </section>
-
-      <section class="case-section reveal" aria-labelledby="approach">
-        <p class="subpage-kicker" id="approach">02 — Approach</p>
-        <h2>Keep the sources, unify the surface.</h2>
-        <p>KinoVault does not ask for a migration: Letterboxd and AniList accounts stay in sync (or a Letterboxd export archive is imported), while discovery pages through JustWatch and AniList live — no personal API key required. Ratings from Letterboxd, IMDb, Rotten Tomatoes, Metacritic, AniList and TMDB sit next to each other, together with German streaming availability and release dates.</p>
-        <ul class="case-facts">
-          <li>Live-sync with Letterboxd and AniList, plus ZIP import of a Letterboxd export.</li>
-          <li>Multi-source ratings and production data on one screen, not six tabs.</li>
-          <li>Filler guides for long-running anime and franchise watch orders that check against your own library.</li>
-          <li>Release calendar with episode countdowns, a random picker with knockout mode, and a shortcut-driven AI search.</li>
-        </ul>
-      </section>
-
-      <section class="case-section reveal" aria-labelledby="process">
-        <p class="subpage-kicker" id="process">03 — Process</p>
-        <h2>One codebase, five ways to open it.</h2>
-        <p>Every surface is built from the same TypeScript sources: Electron packages the macOS (Apple Silicon) and Windows builds, Capacitor carries the Android APK, and the web app runs on Cloudflare Workers, where it also doubles as the iPhone and iPad PWA.</p>
-        <p>Watchlist, ratings, episode progress, Top 4 and custom lists stay in step through Cloudflare KV, paired by QR code, so a phone and a desktop share one library instead of two. The desktop builds check for their own updates.</p>
-      </section>
-
       <section class="case-section reveal" aria-labelledby="screens">
-        <p class="subpage-kicker" id="screens">04 — Screens</p>
+        <p class="subpage-kicker" id="screens">01 — Screens</p>
         <h2>Same discovery, two surfaces.</h2>
         <div class="case-shots case-shots--duo">
           <figure class="case-figure">
@@ -121,6 +96,31 @@
             <figcaption>iPhone PWA: the same view in one column, with the tab bar at the bottom.</figcaption>
           </figure>
         </div>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="problem">
+        <p class="subpage-kicker" id="problem">02 — Problem</p>
+        <h2>A watchlist that lived in three places.</h2>
+        <p>Films sit in Letterboxd, anime in AniList, and release dates, ratings and watch-order guides somewhere else again. Deciding what to watch next meant checking several sites — and keeping two lists in step by hand.</p>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="approach">
+        <p class="subpage-kicker" id="approach">03 — Approach</p>
+        <h2>Keep the sources, unify the surface.</h2>
+        <p>KinoVault does not ask for a migration: Letterboxd and AniList accounts stay in sync (or a Letterboxd export archive is imported), while discovery pages through JustWatch and AniList live — no personal API key required. Ratings from Letterboxd, IMDb, Rotten Tomatoes, Metacritic, AniList and TMDB sit next to each other, together with German streaming availability and release dates.</p>
+        <ul class="case-facts">
+          <li>Live-sync with Letterboxd and AniList, plus ZIP import of a Letterboxd export.</li>
+          <li>Multi-source ratings and production data on one screen, not six tabs.</li>
+          <li>Filler guides for long-running anime and franchise watch orders that check against your own library.</li>
+          <li>Release calendar with episode countdowns, a random picker with knockout mode, and a shortcut-driven AI search.</li>
+        </ul>
+      </section>
+
+      <section class="case-section reveal" aria-labelledby="process">
+        <p class="subpage-kicker" id="process">04 — Process</p>
+        <h2>One codebase, five ways to open it.</h2>
+        <p>Every surface is built from the same TypeScript sources: Electron packages the macOS (Apple Silicon) and Windows builds, Capacitor carries the Android APK, and the web app runs on Cloudflare Workers, where it also doubles as the iPhone and iPad PWA.</p>
+        <p>Watchlist, ratings, episode progress, Top 4 and custom lists stay in step through Cloudflare KV, paired by QR code, so a phone and a desktop share one library instead of two. The desktop builds check for their own updates.</p>
       </section>
 
       <section class="case-section reveal" aria-labelledby="limits">

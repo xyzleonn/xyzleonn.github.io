@@ -54,7 +54,9 @@ button { font: inherit; }
 .eyebrow-line { display: inline-block; width: 22px; height: 1px; background: #92a4b4; }
 h1, h2, h3, p { margin-top: 0; }
 .hero h1 { margin: 33px 0 31px; }
-.hero-bottom { max-width: 430px; display: flex; align-items: end; justify-content: space-between; gap: 32px; }
+.hero-bottom { max-width: 430px; display: flex; flex-direction: column; align-items: flex-start; gap: 18px; }
+.hero-work-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; font-weight: 600; }
+.hero-work-link:hover { color: var(--focus-ring); }
 .hero-description { max-width: 335px; margin: 0; line-height: 1.85; }
 .round-link { flex: 0 0 48px; width: 48px; height: 48px; border: 1px solid #aeb4b6; border-radius: 50%; display: grid; place-items: center; transition: color .2s, background .2s, transform .2s; }
 .round-link span { font-size: 21px; font-weight: 300; }
