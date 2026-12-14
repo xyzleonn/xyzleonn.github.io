@@ -147,13 +147,12 @@ h1, h2, h3, p { margin-top: 0; }
 .contact-content .blue-dot { color: #9eb6ca; }
 .contact-actions { width: 270px; padding-bottom: 5px; }
 .contact-actions > p { margin-bottom: 18px; color: #aeb3b4; font-size: 11px; line-height: 1.8; }
-.contact-button, .discord-button { width: 100%; min-height: 40px; padding: 0 13px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
-.discord-button { border: 1px solid rgba(255,255,255,.24); color: #f1f3f3; }
+.contact-button, .contact-secondary { width: 100%; min-height: 40px; padding: 0 13px; display: flex; justify-content: space-between; align-items: center; font-size: 10px; }
+.contact-secondary { border: 1px solid rgba(255,255,255,.24); color: #f1f3f3; }
 .contact-button { margin-bottom: 7px; }
-.discord-button { cursor: pointer; background: transparent; text-align: left; }
-.discord-button:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.5); }
-.discord-handle { margin-left: auto; margin-right: 10px; color: #c6cdd0; font: 11px var(--mono); }
-.copy-label { color: #aab2b6; font: 11px var(--mono); white-space: nowrap; }
+.contact-secondary { cursor: pointer; background: transparent; text-align: left; }
+.contact-secondary:hover { background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.5); }
+.discord-handle { margin-left: auto; margin-right: 10px; color: inherit; font: 11px var(--mono); }
 .contact-orbit { position: absolute; right: 30%; top: -98px; width: 310px; height: 310px; border: 1px solid rgba(217,230,238,.1); border-radius: 50%; pointer-events: none; }
 .contact-orbit::before, .contact-orbit::after { content: ""; position: absolute; border: 1px solid rgba(217,230,238,.08); border-radius: 50%; }
 .contact-orbit::before { inset: 28px; }
@@ -393,7 +392,7 @@ body {
 .contact-section { border: 1px solid rgba(222,235,242,.12); border-radius: 15px; background: linear-gradient(145deg, #1a2226, #121719 70%); }
 .contact-button { color: #101518; border-color: #dbe8ef; background: #dbe8ef; }
 .contact-button:hover { background: #b9d1e1; border-color: #b9d1e1; }
-.discord-button { border-color: rgba(255,255,255,.2); }
+.contact-secondary { border-color: rgba(255,255,255,.2); }
 .site-footer { color: #929da1; }
 .site-footer .wordmark { color: #eef1f2; }
 .site-footer .wordmark span { color: #b7d0e2; }
@@ -404,11 +403,11 @@ body {
 .object-ring-two { animation: ring-morph-inner 21s ease-in-out infinite alternate; }
 .object-core { animation: core-glow 5s ease-in-out infinite alternate; }
 
-.contact-button, .discord-button {
+.contact-button, .contact-secondary {
   border-radius: 9px;
   transition: background .2s ease, border-color .2s ease, transform .2s cubic-bezier(.23, 1, .32, 1);
 }
-.contact-button:active, .discord-button:active { transform: scale(.985); }
+.contact-button:active, .contact-secondary:active { transform: scale(.985); }
 .wordmark > span:last-child { margin-left: -0.035em; }
 
 @keyframes orb-drift {
@@ -428,7 +427,7 @@ body {
   to { box-shadow: 0 12px 30px rgba(111,157,191,.36); }
 }
 @media (hover: hover) and (pointer: fine) {
-  .contact-button:hover, .discord-button:hover { transform: translateY(-1px); }
+  .contact-button:hover, .contact-secondary:hover { transform: translateY(-1px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .chrome-mark, .orb-back, .object-ring-one, .object-ring-two, .object-core {
@@ -497,7 +496,7 @@ body {
 @media (hover: none) and (pointer: coarse) {
   .navigation a, .site-footer a { padding-block: 13px; }
   .availability { min-height: 44px; }
-  .contact-button, .discord-button { min-height: 46px; }
+  .contact-button, .contact-secondary { min-height: 46px; }
   .round-link { width: 48px; height: 48px; flex-basis: 48px; }
 }
 
@@ -548,10 +547,9 @@ body {
   .interest-list span { padding: 8px 11px; }
 
   /* Discord row: separate handle and action visually, allow wrapping. */
-  .discord-button { flex-wrap: wrap; row-gap: 2px; min-height: 50px; padding-block: 10px; }
+  .contact-button { flex-wrap: wrap; row-gap: 2px; min-height: 50px; padding-block: 10px; }
   .discord-handle { margin-right: 14px; font-size: 12px; }
-  .copy-label { font-size: 12px; padding-left: 14px; border-left: 1px solid rgba(255,255,255,.18); }
-  .contact-button, .discord-button { font-size: 13px; }
+  .contact-button, .contact-secondary { font-size: 13px; }
 
   /* Footer: stack the rows and clear the home indicator / Safari bar. */
   .site-footer { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
@@ -577,7 +575,6 @@ body {
    instead of squeezing handle and label together. */
 @media (hover: none) and (pointer: coarse) and (max-width: 380px) {
   .discord-handle { margin-left: auto; }
-  .copy-label { margin-left: auto; border-left: 0; padding-left: 0; }
 }
 
 /* Mobile menu: the inline links do not fit the pill on phones, so they move
