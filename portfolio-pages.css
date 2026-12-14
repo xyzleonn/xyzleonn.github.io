@@ -6,6 +6,16 @@
 .subpage-content { padding: 54px 0 96px; }
 .subpage-kicker { margin-bottom: 22px; color: #9ca8ae; font: 10px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .subpage-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+.sketch-controls { min-width: 0; margin: 0 19px 20px; padding: 0; border: 0; font-size: 13px; }
+.sketch-controls legend { color: #a6afb3; font: 11px var(--mono); }
+.sketch-controls label { display: inline-flex; gap: 6px; align-items: center; min-height: 44px; margin-right: 14px; cursor: pointer; }
+.sketch-controls input { margin: 0; accent-color: var(--blue); }
+.ink-proof { padding: 24px 12px; text-align: center; font-size: clamp(28px, 5vw, 60px); color: #a7c7df; background: #101518; }
+.sketch-controls:has([value="clay"]:checked) .ink-proof { color: #e2a78d; }
+.spacing-proof { margin: 0; padding-left: 32px; background: #101518; font: 12px var(--mono); }
+.spacing-proof li { padding: 6px; border-bottom: 1px solid var(--line); }
+.sketch-controls:has([value="open"]:checked) .spacing-proof li { padding-block: 15px; }
+#koi-circle { scroll-margin-block-start: 45vh; }
 .subpage-card { min-width: 0; overflow: hidden; border: 1px solid rgba(221,235,243,.14); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); }
 .subpage-art { min-height: 310px; position: relative; overflow: hidden; display: grid; place-items: center; background: #141b1f; }
 .subpage-art::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 55%, rgba(7,10,12,.45)); pointer-events: none; }
