@@ -105,6 +105,9 @@ if (menuButton && primaryNav) {
   document.addEventListener("click", (event) => {
     if (isOpen() && !event.target.closest(".site-header")) setOpen(false);
   });
+  document.addEventListener("focusin", (event) => {
+    if (isOpen() && event.target !== menuButton && !primaryNav.contains(event.target)) setOpen(false);
+  });
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && isOpen()) {
       setOpen(false);
