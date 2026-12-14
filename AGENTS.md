@@ -7,11 +7,11 @@ of truth for project preferences and hard-won gotchas. Global rules
 ## Project facts
 
 - Static GitHub Pages site, repo `~/xyzleonn.github.io`, branch `main`, remote `origin`.
-- Pages: `index.html`, the `photography/`, `vibecoding/`, `gfx/` subpages, and the
+- Pages: `index.html`, the `photography/` and `gfx/` subpages, and the
   two case studies `work/kinovault/`, `work/interface-lab/` (+ `404.html`). All
   share `styles.css` and `script.js`; subpages and case studies additionally load
   `portfolio-pages.css`. Header markup is duplicated per page — a header change
-  means editing all six files plus `404.html`.
+  means editing all five files plus `404.html`.
 - `styles.css` is layered: legacy base → dark glass theme (`:root` redefined
   ~line 195) → width media queries → touch blocks → page-transition block.
   **Cascade order is load-bearing.** Appended blocks at the end win over
@@ -25,7 +25,7 @@ of truth for project preferences and hard-won gotchas. Global rules
   against the missing path and break.
 - **Case studies** (`work/<project>/`): same subpage shell (header, footer,
   reveals, `portfolio-pages.css`), reachable **only through the project cards on
-  `index.html`** — the owner's call, so the main nav stays at five links and no
+  `index.html`** — the owner's call, so the main nav stays at four links and no
   page gets an extra `aria-current`. Content is Problem → Approach → Process →
   Screens → Constraints → Next, plus a `.case-meta` strip (role, stack, status,
   links). Copy must be traceable to the project repos; **no invented metrics,
@@ -56,7 +56,7 @@ of truth for project preferences and hard-won gotchas. Global rules
   DM Mono, standard ease-out `cubic-bezier(0.23, 1, 0.32, 1)`. Focus rings use
   `--focus-ring` (`#527a9c` base, `#b8d5ea` in the dark layer) instead of a
   literal colour, so the outline visible on screen is the one defined once.
-- **Machine-readable extras:** `site.webmanifest` (linked from all seven files,
+- **Machine-readable extras:** `site.webmanifest` (linked from all six files,
   root-absolute `/site.webmanifest`) with `icon-192.png`/`icon-512.png`
   generated from `assets/leon-mark.svg`; `ProfilePage`/`Person` JSON-LD on
   `index.html` only. `icon-maskable-512.png` is the adaptive-icon variant, drawn
@@ -116,7 +116,7 @@ of truth for project preferences and hard-won gotchas. Global rules
 ## Workflow for every change
 
 1. `git status` + read the relevant CSS/HTML layers fully. Check `git log -3`.
-2. Minimal targeted diff. Shared markup → all six pages (header exists six times
+2. Minimal targeted diff. Shared markup → all five pages (header exists five times
    plus `404.html`). Keep touch gating.
 3. Bump cache versions on **all** pages: `styles.css?v=N`, `script.js?v=N`,
    `portfolio-pages.css?v=N`, icons `?v=N` (whenever that asset changed), font

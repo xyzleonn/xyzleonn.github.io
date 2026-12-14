@@ -5,7 +5,6 @@ const root = path.resolve(__dirname, "..");
 const pages = [
   "index.html",
   "photography/index.html",
-  "vibecoding/index.html",
   "gfx/index.html",
   "work/kinovault/index.html",
   "work/interface-lab/index.html",
