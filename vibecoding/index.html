@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#0b0f11" />
     <meta name="color-scheme" content="dark" />
-    <meta name="description" content="Experiments and products built by Leon through creative coding." />
+    <meta name="description" content="An interactive interface sketchbook by Leon: try colour and spacing studies in your browser." />
     <link rel="icon" type="image/png" sizes="32x32" href="../assets/favicon-32.png?v=3" />
     <link rel="icon" type="image/svg+xml" sizes="any" href="../assets/leon-mark.svg?v=3" />
     <link rel="apple-touch-icon" sizes="180x180" href="../assets/apple-touch-icon.png?v=3" />
@@ -15,7 +15,7 @@
     <meta property="og:site_name" content="Leon" />
     <meta property="og:url" content="https://xyzleonn.github.io/vibecoding/" />
     <meta property="og:title" content="Vibecoding — Leon" />
-    <meta property="og:description" content="Experiments and products built by Leon through creative coding." />
+    <meta property="og:description" content="An interactive interface sketchbook by Leon: try colour and spacing studies in your browser." />
     <meta property="og:image" content="https://xyzleonn.github.io/assets/portfolio-social.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
@@ -23,13 +23,13 @@
     <meta property="og:image:alt" content="Leon — independent creative developer in Cologne, shaping digital artifacts with feeling." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Vibecoding — Leon" />
-    <meta name="twitter:description" content="Experiments and products built by Leon through creative coding." />
+    <meta name="twitter:description" content="An interactive interface sketchbook by Leon: try colour and spacing studies in your browser." />
     <meta name="twitter:image" content="https://xyzleonn.github.io/assets/portfolio-social.jpg" />
     <title>Vibecoding — Leon</title>
     <link rel="preload" href="../assets/fonts/manrope-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="../assets/fonts/dm-mono-400-latin.woff2?v=1" as="font" type="font/woff2" crossorigin />
-    <link rel="stylesheet" href="../styles.css?v=18" />
-    <link rel="stylesheet" href="../portfolio-pages.css?v=9" />
+    <link rel="stylesheet" href="../styles.css?v=19" />
+    <link rel="stylesheet" href="../portfolio-pages.css?v=10" />
     <script>document.documentElement.classList.add("page-enter", "js");</script>
     <script type="speculationrules">{"prerender":[{"source":"list","urls":["/","/photography/","/gfx/"],"eagerness":"moderate"}],"prefetch":[{"source":"list","urls":["/","/photography/","/gfx/"],"eagerness":"eager"}]}</script>
     <script src="../script.js?v=11" defer></script>
@@ -46,32 +46,30 @@
     </header>
     <main id="main" class="subpage-main" tabindex="-1">
       <section class="subpage-hero">
-        <p class="eyebrow"><span class="eyebrow-line"></span> Ideas into interfaces · 2026</p>
+        <p class="eyebrow"><span class="eyebrow-line"></span> Interface sketchbook</p>
         <h1>Vibe<span>coding.</span></h1>
-        <p class="subpage-intro">Small experiments and useful products, built by following curiosity from a rough idea to something you can use.</p>
+        <p class="subpage-intro">Two small studies you can change in place. Try a different accent, then see how much a list changes when you give its rows more room.</p>
       </section>
       <section class="subpage-content" aria-labelledby="code-work">
-        <p class="subpage-kicker" id="code-work">Selected builds</p>
+        <p class="subpage-kicker" id="code-work">Open sketches</p>
         <div class="subpage-grid">
           <article class="subpage-card reveal">
-            <div class="subpage-art code-art"><code><span class="code-accent">const</span> nextFavorite = await discover({
-  films: true,
-  series: true,
-  anime: true
-});
-
-watchlist.save(nextFavorite);</code><span class="subpage-art-label">PRODUCT · REACT / TYPESCRIPT</span></div>
-            <div class="subpage-card-copy"><h2>KinoVault</h2><p>A home for your next favorite film, series, or anime.</p></div>
+            <div class="subpage-card-copy"><h2>01 · One accent, three marks</h2><p>The ink changes; the shapes and the paper stay the same.</p></div>
+            <fieldset class="sketch-controls">
+              <legend>Ink colour</legend>
+              <label><input type="radio" name="ink" value="ice" checked /> Glacier</label>
+              <label><input type="radio" name="ink" value="clay" /> Clay</label>
+              <div class="ink-proof" aria-hidden="true">● ◆ ✳</div>
+            </fieldset>
           </article>
           <article class="subpage-card reveal">
-            <div class="subpage-art code-art"><code><span class="code-accent">theme</span>.tokens = {
-  color: palette,
-  type: scale,
-  space: rhythm
-};
-
-preview(theme);</code><span class="subpage-art-label">INTERFACE · DESIGN SYSTEMS</span></div>
-            <div class="subpage-card-copy"><h2>Interface Lab</h2><p>A little playground for themes, tokens, and reusable UI.</p></div>
+            <div class="subpage-card-copy"><h2>02 · Room between rows</h2><p>The same three entries, set tight like an index or loose like a contents page.</p></div>
+            <fieldset class="sketch-controls">
+              <legend>Row spacing</legend>
+              <label><input type="radio" name="spacing" value="compact" checked /> Compact</label>
+              <label><input type="radio" name="spacing" value="open" /> Open</label>
+              <ol class="spacing-proof"><li>Soft chrome</li><li>Koi circle</li><li>Pixel halo</li></ol>
+            </fieldset>
           </article>
         </div>
         <a class="text-link" href="https://github.com/xyzleonn?tab=repositories" target="_blank" rel="noreferrer">Explore all repositories <span aria-hidden="true">↗</span></a>
