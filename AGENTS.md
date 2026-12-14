@@ -8,7 +8,7 @@ of truth for project preferences and hard-won gotchas. Global rules
 
 - Static GitHub Pages site, repo `~/xyzleonn.github.io`, branch `main`, remote `origin`.
 - Pages: `index.html`, the `photography/` and `gfx/` subpages, and the
-  two case studies `work/kinovault/`, `work/interface-lab/` (+ `404.html`). All
+  KinoVault case study `work/kinovault/` (+ `404.html`). All
   share `styles.css` and `script.js`; subpages and case studies additionally load
   `portfolio-pages.css`. Header markup is duplicated per page — a header change
   means editing all five files plus `404.html`.
@@ -42,7 +42,7 @@ of truth for project preferences and hard-won gotchas. Global rules
   calc(100vw - 112px), (max-width: 1352px) calc(100vw - 416px), 936px` and the
   phone's is `(max-width: 900px) 300px, 280px`. Below 900 the duo stacks, the
   phone cap is 300 px, and the desktop uses `100vw - 112px`. The base
-  `.case-figure--phone` cap is 320 px. `.case-pair` on `work/interface-lab/` is
+  `.case-figure--phone` cap is 320 px. `.case-pair` on `` is
   `calc(50vw - 67px)` (609 px cap) and `100vw - 42px` below 640. Changing a grid
   means recomputing these.
 - **The wide hero carries retina variants (480/800/1200/1800/2400).** It renders

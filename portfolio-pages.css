@@ -68,6 +68,7 @@
 .case-section { padding-top: 62px; }
 .case-section h2 { max-width: 560px; margin: 0 0 18px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
 .case-section p { max-width: 620px; margin: 0; color: #a6afb3; font-size: 13px; line-height: 1.9; }
+.case-lead { margin-bottom: 26px !important; color: #c7d4da !important; }
 .case-facts { max-width: 620px; margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .case-facts li { position: relative; padding-left: 18px; color: #a6afb3; font-size: 13px; line-height: 1.8; }
 .case-facts li::before { content: ""; position: absolute; top: .85em; left: 0; width: 7px; height: 1px; background: rgba(167,199,223,.55); }

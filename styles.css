@@ -92,7 +92,6 @@ h1, h2, h3, p { margin-top: 0; }
 .window-bar b { font-size: 12px; font-weight: 400; }
 .kino-content { padding: 19px 13px 15px; }
 .kino-label { color: #8d929c; font: 9px var(--mono); letter-spacing: .13em; }
-.lab-top, .lab-footer { font: 9px var(--mono); letter-spacing: .13em; }
 .poster-row { display: flex; gap: 8px; margin: 11px 0 13px; }
 .poster { position: relative; flex: 1; aspect-ratio: .74; border-radius: 3px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
 .poster::before, .poster::after { content: ""; position: absolute; }
@@ -103,18 +102,13 @@ h1, h2, h3, p { margin-top: 0; }
 .poster i { position: absolute; z-index: 1; left: 7px; bottom: 6px; color: rgba(255,255,255,.78); font: normal 9px var(--mono); }
 .kino-caption { color: #e7e8e9; font-size: 10px; }
 .project-card--kino .visual-note { font-size: 9px; }
-.lab-art::before { content: ""; position: absolute; inset: 0; }
-.lab-window { position: relative; z-index: 1; width: 65%; min-height: 72%; padding: 20px 23px; display: flex; flex-direction: column; justify-content: space-between; border: 1px solid rgba(255,255,255,.8); box-shadow: 0 18px 45px rgba(39,51,47,.2); transform: rotate(2deg); }
-.lab-top, .lab-footer { display: flex; justify-content: space-between; font-size: 9px; }
-.lab-title { margin: 18px 0 16px; font-size: clamp(24px, 4vw, 43px); font-weight: 500; line-height: .97; letter-spacing: -.08em; }
 .swatch-row { display: flex; gap: 6px; }
 .swatch-row i { width: 27px; aspect-ratio: 1; border-radius: 50%; background: #859990; }
 .swatch-row i:nth-child(2) { background: #c97f62; }
 .swatch-row i:nth-child(3) { background: #e4c776; }
 .swatch-row i:nth-child(4) { background: #a4a9c5; }
 .swatch-row i:nth-child(5) { background: #394d48; }
-.lab-footer { margin-top: 24px; }
-.project-card--lab .visual-note { right: 17px; font-size: 9px; }
+.project-card--kino .visual-note { right: 17px; font-size: 9px; }
 .project-meta { min-height: 94px; padding: 19px 0 11px; display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--line); }
 .project-meta h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.04em; }
 .project-meta p { margin: 0; font-size: 11px; }
@@ -209,7 +203,6 @@ main:focus-visible { outline: none; }
   .mobile-break { display: inline; }
   .section-aside { width: auto; max-width: 300px; margin: 0; }
   .project-grid { grid-template-columns: 1fr; }
-  .lab-title { font-size: 38px; }
   .project-meta { min-height: 82px; }
   .project-meta h3 { font-size: 16px; }
   .project-meta p { max-width: 290px; font-size: 11px; }
@@ -310,8 +303,8 @@ body {
 .project-card { padding: 9px; overflow: hidden; border: 1px solid rgba(221,235,243,.14); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); box-shadow: inset 0 1px rgba(255,255,255,.06), 0 18px 45px rgba(0,0,0,.15); transition: border-color .25s, transform .25s, background .25s; }
 .project-card:hover { border-color: rgba(169,207,232,.4); transform: translateY(-4px); background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035)); }
 .project-art { border-radius: 8px; }
-.project-card--kino, .project-card--lab { grid-column: 1 / -1; }
-.project-card--kino .project-art, .project-card--lab .project-art { height: min(56vw, 650px); min-height: 390px; }
+.project-card--kino { grid-column: 1 / -1; }
+.project-card--kino .project-art { height: min(56vw, 650px); min-height: 390px; }
 .browser-frame {
   position: relative;
   z-index: 1;
@@ -361,7 +354,6 @@ body {
 .browser-viewport { height: calc(100% - 37px); overflow: hidden; background: #070a0b; }
 .browser-viewport img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .project-card--kino .visual-note { left: 21px; bottom: 13px; z-index: 3; color: rgba(230,239,244,.65); }
-.project-card--lab .visual-note { left: 21px; bottom: 13px; z-index: 3; color: rgba(230,239,244,.65); }
 .browser-frame--lab { width: 92%; height: auto; border-color: rgba(177,159,236,.28); }
 .browser-frame--lab .browser-viewport { height: auto; aspect-ratio: 2222 / 1024; }
 .browser-frame--lab .browser-viewport img { height: auto; aspect-ratio: 2222 / 1024; object-fit: contain; }
@@ -369,11 +361,6 @@ body {
 .browser-frame--lab .browser-viewport img { object-position: center 25%; }
 .kino-art { background: radial-gradient(ellipse at 50% 100%, #293641, #101417 72%); }
 .kino-window { background: rgba(27,31,38,.78); backdrop-filter: blur(10px); }
-.lab-art { background: linear-gradient(140deg, #75868b, #35464e 70%, #1c282d); }
-.lab-art::before { background: radial-gradient(circle at 78% 16%, rgba(170,200,214,.55), transparent 28%), linear-gradient(145deg, #55666b, #28363b 65%, #1b2428); }
-.lab-window { color: #edf2f2; border-color: rgba(255,255,255,.29); background: rgba(25,34,37,.74); backdrop-filter: blur(12px); }
-.lab-top, .lab-footer { color: #a4b1b5; }
-.lab-title { color: #edf2f2; }
 .poster { border: 1px solid rgba(255,255,255,.16); }
 .project-meta { border-color: rgba(224,234,239,.16); }
 .project-meta h3 { color: #eef1f2; }
@@ -456,7 +443,7 @@ body {
   .work-section { padding-top: 53px; }
   .project-card { padding: 7px; }
   .project-art { height: 270px; }
-  .project-card--kino .project-art, .project-card--lab .project-art { height: 330px; min-height: 0; }
+  .project-card--kino .project-art { height: 330px; min-height: 0; }
   .browser-frame { width: 94%; height: 78%; border-radius: 9px; }
   .browser-frame--lab { width: 96%; height: auto; }
   .browser-toolbar { height: 29px; padding: 0 8px; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; font-size: 9px; }
@@ -465,7 +452,6 @@ body {
   .browser-address { padding: 4px 5px; }
   .browser-tools { font-size: 10px; }
   .browser-viewport { height: calc(100% - 29px); }
-  .lab-window { width: 72%; }
   .about-section { background: radial-gradient(ellipse at 80% 75%, rgba(95,130,151,.1), transparent 38%); }
   .contact-section { border-radius: 0; }
 }
@@ -668,7 +654,6 @@ html.page-leaving body { opacity: 0; transform: translateY(-6px); }
   .case-frame, .photo-frame, .gfx-image-art { background: #fff !important; border-color: #c8ccce !important; }
   /* Dark panels survive only as ink. Flatten them so the page reads the same
      whether or not the reader enables "background graphics". */
-  .contact-section, .project-art, .kino-art, .lab-art, .browser-frame,
   .browser-viewport, .hero-art, .case-frame { background: #fff !important; box-shadow: none !important; }
   .case-meta, .case-section, .project-card, figure, .photo-frame { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }

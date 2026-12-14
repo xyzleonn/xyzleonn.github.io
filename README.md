@@ -20,7 +20,7 @@ Leon is a Cologne-based creative developer exploring the space between design an
 
 | Area | What’s inside |
 | --- | --- |
-| **Selected work** | [KinoVault](https://xyzleonn.github.io/work/kinovault/) and [Interface Lab](https://xyzleonn.github.io/work/interface-lab/) |
+| **Selected work** | [KinoVault](https://xyzleonn.github.io/work/kinovault/) and the GFX gallery |
 | **Photography** | A collection of moments, textures, and details |
 | **GFX** | Digital objects, typography, and visual studies |
 
@@ -61,7 +61,6 @@ Then open [http://localhost:4173](http://localhost:4173).
 ├── gfx/
 ├── work/
 │   ├── kinovault/       # Case study: product, five surfaces
-│   └── interface-lab/   # Case study: themes, tokens, components
 └── assets/
     ├── photography/       # Original photographs
     ├── gfx/               # Original visual assets
