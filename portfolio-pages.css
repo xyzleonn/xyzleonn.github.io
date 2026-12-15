@@ -14,14 +14,6 @@
 .subpage-card-copy { padding: 18px 19px 20px; }
 .subpage-card-copy h2 { margin: 0 0 7px; font-size: 17px; font-weight: 600; letter-spacing: -.04em; }
 .subpage-card-copy p { margin: 0; color: #9da7ab; font-size: 11px; line-height: 1.7; }
-.photo-art--coast { background: radial-gradient(ellipse at 70% 32%, #d2a77d 0, transparent 24%), linear-gradient(180deg, #647783 0 45%, #c1a17f 46% 52%, #33434a 53% 100%); }
-.photo-art--coast::before { content: ""; position: absolute; width: 140%; height: 45%; bottom: -16%; left: -20%; border-radius: 50% 50% 0 0; background: linear-gradient(180deg, rgba(192,206,202,.55), #29363b 65%); transform: rotate(-7deg); }
-.photo-art--architecture { background: linear-gradient(150deg, #9dabb0, #35464e 65%, #1a2328); }
-.photo-art--architecture::before { content: ""; position: absolute; width: 44%; height: 86%; bottom: -12%; left: 28%; background: repeating-linear-gradient(90deg, #26343a 0 17%, transparent 17% 23%), repeating-linear-gradient(0deg, #aeb8b3 0 12%, #65767a 12% 14%); clip-path: polygon(18% 0, 82% 0, 100% 100%, 0 100%); box-shadow: 0 0 50px #171e22; }
-.gfx-art--type { background: radial-gradient(ellipse at 50% 50%, #30404a, #111719 70%); }
-.gfx-art--type::before { content: "FORM"; color: #d7e5ec; font: 800 clamp(48px, 8vw, 100px)/1 var(--sans); letter-spacing: -.11em; text-shadow: 0 14px 50px rgba(139,183,211,.25); transform: rotate(-8deg); }
-.gfx-art--chrome { background: radial-gradient(circle at 50% 45%, #586b78, #151c20 62%); }
-.gfx-art--chrome::before { content: ""; width: 145px; height: 145px; border: 1px solid rgba(221,239,250,.75); border-radius: 40% 60% 58% 42% / 52% 38% 62% 48%; background: linear-gradient(135deg, rgba(238,247,252,.6), rgba(98,130,151,.15) 52%, rgba(219,237,248,.38)); box-shadow: inset 0 0 28px rgba(255,255,255,.25), 0 20px 60px rgba(0,0,0,.4); transform: rotate(22deg); }
 .subpage-footer { min-height: 100px; border-top: 1px solid var(--line); display: flex; justify-content: space-between; align-items: center; color: #929da1; font-size: 10px; }
 .subpage-footer a:not(.wordmark) { color: #c7d4da; }
 .photo-gallery { columns: 3; column-gap: 14px; }
@@ -72,11 +64,9 @@
 .case-facts { max-width: 620px; margin: 20px 0 0; padding: 0; list-style: none; display: grid; gap: 10px; }
 .case-facts li { position: relative; padding-left: 18px; color: #a6afb3; font-size: 13px; line-height: 1.8; }
 .case-facts li::before { content: ""; position: absolute; top: .85em; left: 0; width: 7px; height: 1px; background: rgba(167,199,223,.55); }
-.case-section code { padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.06); color: #c7d7df; font: 11px var(--mono); }
 .case-next { color: #dbe5ea; border-bottom: 1px solid rgba(167,199,223,.35); }
 .case-shots { display: grid; gap: 18px; margin-top: 26px; }
 .case-shots--single { max-width: 800px; }
-.case-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Desktop and phone side by side. The desktop shot gives up the width it does
    not need so the phone keeps its own 280px column instead of being squeezed
    or pushed below the fold; the two bottoms land within ~120px of each other
@@ -107,7 +97,6 @@ html.js .case-frame img.img-loaded { opacity: 1; }
 @media (max-width: 640px) {
   .case-meta { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 16px; padding: 22px 0; }
   .case-section { padding-top: 44px; }
-  .case-pair { grid-template-columns: 1fr; }
   .case-section p, .case-facts li { font-size: 12px; }
 }
 /* 404. Served by GitHub Pages for any missing URL depth, so the markup uses

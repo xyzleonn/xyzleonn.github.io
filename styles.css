@@ -1,8 +1,7 @@
 /* Self-hosted fonts (OFL). These are the exact latin-subset files Google Fonts
    served before, so glyphs, metrics and unicode-range stay identical — only the
-   origin changed. Manrope is a variable font (wght 200–800); the declaration is
-   capped at 400 800 on purpose: the 300 weight on .round-link span (↓) must keep
-   resolving to 400 like the old five static @font-face declarations did. */
+   origin changed. Manrope is a variable font (wght 200–800); the declaration
+   exposes weights 400–800, matching the previous static faces. */
 @font-face {
   font-family: "Manrope";
   font-style: normal;
@@ -46,7 +45,6 @@ button { font: inherit; }
 .navigation a, .availability { font-weight: 600; letter-spacing: .01em; }
 .navigation a { transition: color .2s ease; }
 .availability { justify-self: end; display: inline-flex; align-items: center; gap: 9px; }
-.availability-dot { width: 7px; height: 7px; border-radius: 50%; background: #88a88c; box-shadow: 0 0 0 4px rgba(136,168,140,.13); }
 
 .hero { padding: 77px 0 76px; display: grid; grid-template-columns: .92fr 1.08fr; align-items: center; gap: 34px; }
 .hero-copy { position: relative; z-index: 1; padding-bottom: 8px; }
@@ -58,9 +56,6 @@ h1, h2, h3, p { margin-top: 0; }
 .hero-work-link { display: inline-flex; align-items: center; gap: 12px; min-height: 44px; padding: 0 16px; border: 1px solid currentColor; border-radius: 999px; font-size: 13px; font-weight: 600; }
 .hero-work-link:hover { color: var(--focus-ring); }
 .hero-description { max-width: 335px; margin: 0; line-height: 1.85; }
-.round-link { flex: 0 0 48px; width: 48px; height: 48px; border: 1px solid #aeb4b6; border-radius: 50%; display: grid; place-items: center; transition: color .2s, background .2s, transform .2s; }
-.round-link span { font-size: 21px; font-weight: 300; }
-.round-link:hover { transform: translateY(3px); }
 .hero-art { position: relative; isolation: isolate; overflow: hidden; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.55); }
 .hero-art::before { content: ""; position: absolute; z-index: -1; inset: 0; }
 .art-grain { position: absolute; z-index: 3; inset: -50%; pointer-events: none; background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.27'/%3E%3C/svg%3E"); }
@@ -85,29 +80,6 @@ h1, h2, h3, p { margin-top: 0; }
 .project-card { display: block; min-width: 0; }
 .project-art { position: relative; height: clamp(265px, 31vw, 390px); overflow: hidden; display: grid; place-items: center; }
 .kino-art::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 47% 80%, rgba(67,82,102,.32), transparent 55%); }
-.kino-window { position: relative; z-index: 1; width: 76%; padding: 10px; border: 1px solid rgba(255,255,255,.14); border-radius: 9px; box-shadow: 0 20px 50px rgba(0,0,0,.4); transform: perspective(900px) rotateX(3deg) rotateY(-5deg); }
-.window-bar { height: 22px; display: flex; align-items: center; gap: 5px; color: #888e98; font: 9px var(--mono); border-bottom: 1px solid rgba(255,255,255,.1); }
-.window-bar i { width: 5px; height: 5px; background: #69727e; border-radius: 50%; }
-.window-bar span { margin-left: auto; margin-right: auto; }
-.window-bar b { font-size: 12px; font-weight: 400; }
-.kino-content { padding: 19px 13px 15px; }
-.kino-label { color: #8d929c; font: 9px var(--mono); letter-spacing: .13em; }
-.poster-row { display: flex; gap: 8px; margin: 11px 0 13px; }
-.poster { position: relative; flex: 1; aspect-ratio: .74; border-radius: 3px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,.25); }
-.poster::before, .poster::after { content: ""; position: absolute; }
-.poster::before { inset: 0; background: radial-gradient(ellipse at 60% 36%, rgba(255,255,255,.7), transparent 4%), linear-gradient(155deg, transparent 20%, rgba(8,12,17,.4) 21% 40%, transparent 41%), linear-gradient(30deg, #293946, #9f897b 50%, #28313c); }
-.poster-two::before { background: radial-gradient(circle at 45% 45%, #e1b06d 0 8%, transparent 9%), linear-gradient(155deg, #1d272e 20%, #8a604b 48%, #253344 75%); }
-.poster-three::before { background: radial-gradient(ellipse at 52% 34%, #d7c5a1 0 11%, transparent 12%), linear-gradient(0deg,#121a23,#4c5c61 45%,#b1b8aa); }
-.poster-four::before { background: linear-gradient(140deg, #9d725c, #d3b798 36%, #263943 37% 70%, #11161a); }
-.poster i { position: absolute; z-index: 1; left: 7px; bottom: 6px; color: rgba(255,255,255,.78); font: normal 9px var(--mono); }
-.kino-caption { color: #e7e8e9; font-size: 10px; }
-.project-card--kino .visual-note { font-size: 9px; }
-.swatch-row { display: flex; gap: 6px; }
-.swatch-row i { width: 27px; aspect-ratio: 1; border-radius: 50%; background: #859990; }
-.swatch-row i:nth-child(2) { background: #c97f62; }
-.swatch-row i:nth-child(3) { background: #e4c776; }
-.swatch-row i:nth-child(4) { background: #a4a9c5; }
-.swatch-row i:nth-child(5) { background: #394d48; }
 .project-card--kino .visual-note { right: 17px; font-size: 9px; }
 .project-meta { min-height: 94px; padding: 19px 0 11px; display: flex; justify-content: space-between; align-items: start; border-bottom: 1px solid var(--line); }
 .project-meta h3 { margin: 0 0 6px; font-size: 17px; font-weight: 600; letter-spacing: -.04em; }
@@ -190,11 +162,9 @@ main:focus-visible { outline: none; }
 @media (max-width: 640px) {
   html { scroll-padding-top: 65px; }
   .page-shell { width: calc(100% - 40px); }
-  .availability-dot { width: 8px; height: 8px; }
   .hero { padding: 59px 0 57px; display: flex; flex-direction: column; align-items: stretch; }
   .eyebrow { font-size: 10px; }
   .hero h1 { margin: 25px 0 22px; }
-  .round-link { width: 44px; height: 44px; flex-basis: 44px; }
   .chrome-mark { width: min(76%, 300px); }
   .orb-back { width: 210px; height: 210px; }
   .work-section { padding: 58px 0 68px; }
@@ -232,10 +202,7 @@ main:focus-visible { outline: none; }
 /* Dark glass / pixel-editorial direction from Leon's visual reference. */
 :root {
   color-scheme: dark;
-  --paper: #0b0f11;
-  --paper-light: #111719;
   --ink: #edf0f1;
-  --muted: #9aa2a6;
   --line: rgba(224, 234, 239, .13);
   --blue: #a7c7df;
   --focus-ring: #b8d5ea;
@@ -274,10 +241,7 @@ body {
 .hero { min-height: 610px; padding-top: 63px; padding-bottom: 65px; }
 .eyebrow { color: #9ca8ae; }
 .hero h1 { max-width: 650px; margin-top: 25px; margin-bottom: 22px; color: #f2f4f4; font-size: clamp(48px, 5.4vw, 72px); font-weight: 600; letter-spacing: -.071em; line-height: 1.03; }
-.hero h1 span { color: #a9c5d9; }
 .hero-description { color: #a6afb3; font-size: 12px; }
-.round-link { border-color: rgba(235,242,246,.3); color: #edf3f6; background: rgba(255,255,255,.045); }
-.round-link:hover { background: #dce8ee; color: #111719; }
 .hero-art {
   min-height: 430px;
   border-color: rgba(226,237,243,.15);
@@ -358,8 +322,6 @@ body {
 .zugweise-art .browser-frame--zugweise { width: min(94%, 610px); height: auto; }
 .browser-frame--zugweise .browser-viewport, .browser-frame--zugweise .browser-viewport img { height: auto; }
 .kino-art { background: radial-gradient(ellipse at 50% 100%, #293641, #101417 72%); }
-.kino-window { background: rgba(27,31,38,.78); backdrop-filter: blur(10px); }
-.poster { border: 1px solid rgba(255,255,255,.16); }
 .project-meta { border-color: rgba(224,234,239,.16); }
 .project-meta h3 { color: #eef1f2; }
 .project-meta p { color: #9da7ab; }
@@ -480,7 +442,6 @@ body {
   .navigation a, .site-footer a { padding-block: 13px; }
   .availability { min-height: 44px; }
   .contact-button, .contact-secondary { min-height: 46px; }
-  .round-link { width: 48px; height: 48px; flex-basis: 48px; }
 }
 
 /* Touch-only layout fixes (phones/tablets with a coarse primary pointer).
@@ -515,7 +476,6 @@ body {
   }
   .hero .eyebrow { flex-wrap: wrap; row-gap: 4px; line-height: 1.7; letter-spacing: .045em; }
 
-  /* Hero: text and the round arrow must not sit side-by-side on touch. */
   .hero-bottom { flex-direction: column; align-items: flex-start; gap: 18px; max-width: none; }
   .hero-description { max-width: 34rem; }
 
@@ -641,10 +601,10 @@ html.page-leaving body { opacity: 0; transform: translateY(-6px); }
     transform: none !important;
     transition: none !important;
   }
-  h1, h2, h3, p, li, dt, dd, a, span, code, figcaption { color: #111 !important; }
+  h1, h2, h3, p, li, dt, dd, a, span, figcaption { color: #111 !important; }
   /* Chrome, not content: the sticky pill header, the skip link, the menu
      button, hover affordances and the decorative hero illustration. */
-  .site-header, .skip-link, .availability, .menu-button, .round-link,
+  .site-header, .skip-link, .availability, .menu-button,
   .hero-art, .subpage-footer, .project-arrow, .browser-toolbar { display: none !important; }
   .js .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
   .js img { opacity: 1 !important; }
@@ -654,11 +614,4 @@ html.page-leaving body { opacity: 0; transform: translateY(-6px); }
   .browser-viewport, .hero-art, .case-frame, .zugweise-art { background: #fff !important; box-shadow: none !important; }
   .case-meta, .case-section, .project-card, figure, .photo-frame { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
-  /* A printed page cannot be clicked: spell out where body links go. */
-  .case-section p a[href^="http"]::after,
-  .about-section a[href^="http"]::after {
-    content: " (" attr(href) ")";
-    font-size: 90%;
-    word-break: break-all;
-  }
 }
