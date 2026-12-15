@@ -42,9 +42,7 @@ of truth for project preferences and hard-won gotchas. Global rules
   calc(100vw - 112px), (max-width: 1352px) calc(100vw - 416px), 936px` and the
   phone's is `(max-width: 900px) 300px, 280px`. Below 900 the duo stacks, the
   phone cap is 300 px, and the desktop uses `100vw - 112px`. The base
-  `.case-figure--phone` cap is 320 px. `.case-pair` on `` is
-  `calc(50vw - 67px)` (609 px cap) and `100vw - 42px` below 640. Changing a grid
-  means recomputing these.
+  `.case-figure--phone` cap is 320 px. Recompute `sizes` when changing the grid.
 - **The wide hero carries retina variants (480/800/1200/1800/2400).** It renders
   up to 1240 px, so 1× desktops want 1200–1240 and 2× wants ~2480. The `sizes`
   cap stays at `1200px` on purpose: a truthful `1240px` would make every 1×
@@ -195,13 +193,6 @@ of truth for project preferences and hard-won gotchas. Global rules
   root-absolute — `check-site.js` enforces it. It also carries
   `<meta name="robots" content="noindex">` and stays out of the sitemap.
 
-- **The `font-weight: 400 800` range on Manrope is load-bearing.** The variable
-  file carries `wght` 200–800 with a 200 default; Google used to declare five
-  fixed faces (400–800), so the `font-weight: 300` on `.round-link span` (the ↓
-  glyph) resolved to 400. Widening the declaration to `200 800` silently renders
-  a *real* 300 there and thins the arrow. Only 400/500/600/800 are used by the
-  CSS; the old 700 face was dead weight and is gone. DM Mono ships 400 only —
-  its 500 face was never used.
 - **Font preloads must match the `@font-face` src exactly** (path *and* `?v=`).
   A drifted href warms a different URL, and the page downloads the font twice.
   `check-site.js` rejects preloads that are not declared in `styles.css`.
