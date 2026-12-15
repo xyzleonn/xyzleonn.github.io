@@ -354,11 +354,6 @@ body {
 .browser-viewport { height: calc(100% - 37px); overflow: hidden; background: #070a0b; }
 .browser-viewport img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
 .project-card--kino .visual-note, .project-card--zugweise .visual-note { left: 21px; bottom: 13px; z-index: 3; color: rgba(230,239,244,.65); }
-.browser-frame--lab { width: 92%; height: auto; border-color: rgba(177,159,236,.28); }
-.browser-frame--lab .browser-viewport { height: auto; aspect-ratio: 2222 / 1024; }
-.browser-frame--lab .browser-viewport img { height: auto; aspect-ratio: 2222 / 1024; object-fit: contain; }
-.browser-frame--lab .browser-toolbar { background: linear-gradient(180deg, #292630, #1a1920); }
-.browser-frame--lab .browser-viewport img { object-position: center 25%; }
 .project-card--zugweise .zugweise-art { height: auto; padding: 28px 0 34px; background: radial-gradient(ellipse at 50% 70%, #253c4b, #10171d 78%); }
 .zugweise-art .browser-frame--zugweise { width: min(94%, 610px); height: auto; }
 .browser-frame--zugweise .browser-viewport, .browser-frame--zugweise .browser-viewport img { height: auto; }
@@ -448,7 +443,6 @@ body {
   .project-art { height: 270px; }
   .project-card--kino .project-art { height: 330px; min-height: 0; }
   .browser-frame { width: 94%; height: 78%; border-radius: 9px; }
-  .browser-frame--lab { width: 96%; height: auto; }
   .browser-toolbar { height: 29px; padding: 0 8px; grid-template-columns: auto minmax(0, 1fr) auto; gap: 7px; font-size: 9px; }
   .browser-dots { gap: 3px; }
   .browser-dots i { width: 5px; height: 5px; }
