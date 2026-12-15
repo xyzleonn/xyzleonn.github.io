@@ -60,11 +60,11 @@
 /* Case studies (/work/*). Same shell as the subpages, plus a meta strip and
    text/screenshot sections. Figures fade like the other images, but they never
    receive hover transforms. */
+.contact-button.case-launch { align-self: flex-start; width: auto; min-height: 44px; margin: 20px 0 0; gap: 16px; font-size: 13px; font-weight: 600; }
 .case-meta { margin: 0; padding: 26px 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; border-bottom: 1px solid var(--line); }
 .case-meta dt { margin-bottom: 9px; color: #8b969b; font: 9px var(--mono); letter-spacing: .1em; text-transform: uppercase; }
 .case-meta dd { margin: 0; color: #cfdae0; font-size: 12px; line-height: 1.75; }
 .case-meta a { color: #cfdae0; }
-.case-meta a + a { display: block; margin-top: 4px; }
 .case-section { padding-top: 62px; }
 .case-section h2 { max-width: 560px; margin: 0 0 18px; font-size: clamp(24px, 3.4vw, 34px); font-weight: 500; line-height: 1.1; letter-spacing: -.045em; }
 .case-section p { max-width: 620px; margin: 0; color: #a6afb3; font-size: 13px; line-height: 1.9; }
@@ -75,6 +75,7 @@
 .case-section code { padding: 1px 5px; border-radius: 4px; background: rgba(255,255,255,.06); color: #c7d7df; font: 11px var(--mono); }
 .case-next { color: #dbe5ea; border-bottom: 1px solid rgba(167,199,223,.35); }
 .case-shots { display: grid; gap: 18px; margin-top: 26px; }
+.case-shots--single { max-width: 800px; }
 .case-pair { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 /* Desktop and phone side by side. The desktop shot gives up the width it does
    not need so the phone keeps its own 280px column instead of being squeezed
