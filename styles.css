@@ -303,7 +303,7 @@ body {
 .project-card { padding: 9px; overflow: hidden; border: 1px solid rgba(221,235,243,.14); border-radius: 13px; background: linear-gradient(145deg, rgba(255,255,255,.075), rgba(255,255,255,.025)); box-shadow: inset 0 1px rgba(255,255,255,.06), 0 18px 45px rgba(0,0,0,.15); transition: border-color .25s, transform .25s, background .25s; }
 .project-card:hover { border-color: rgba(169,207,232,.4); transform: translateY(-4px); background: linear-gradient(145deg, rgba(255,255,255,.09), rgba(255,255,255,.035)); }
 .project-art { border-radius: 8px; }
-.project-card--kino { grid-column: 1 / -1; }
+.project-card--kino, .project-card--zugweise { grid-column: 1 / -1; }
 .project-card--kino .project-art { height: min(56vw, 650px); min-height: 390px; }
 .browser-frame {
   position: relative;
@@ -318,7 +318,7 @@ body {
   transform: perspective(1400px) rotateX(1deg);
   transition: transform .45s cubic-bezier(.2,.7,.2,1), border-color .3s;
 }
-.project-card--kino:hover .browser-frame { border-color: rgba(184,216,237,.48); transform: perspective(1400px) rotateX(0) translateY(-3px); }
+.project-card--kino:hover .browser-frame, .project-card--zugweise:hover .browser-frame { border-color: rgba(184,216,237,.48); transform: perspective(1400px) rotateX(0) translateY(-3px); }
 .browser-toolbar {
   position: relative;
   z-index: 2;
@@ -353,12 +353,15 @@ body {
 .browser-tools { justify-self: end; color: #aeb9bf; font-size: 13px; }
 .browser-viewport { height: calc(100% - 37px); overflow: hidden; background: #070a0b; }
 .browser-viewport img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center 30%; }
-.project-card--kino .visual-note { left: 21px; bottom: 13px; z-index: 3; color: rgba(230,239,244,.65); }
+.project-card--kino .visual-note, .project-card--zugweise .visual-note { left: 21px; bottom: 13px; z-index: 3; color: rgba(230,239,244,.65); }
 .browser-frame--lab { width: 92%; height: auto; border-color: rgba(177,159,236,.28); }
 .browser-frame--lab .browser-viewport { height: auto; aspect-ratio: 2222 / 1024; }
 .browser-frame--lab .browser-viewport img { height: auto; aspect-ratio: 2222 / 1024; object-fit: contain; }
 .browser-frame--lab .browser-toolbar { background: linear-gradient(180deg, #292630, #1a1920); }
 .browser-frame--lab .browser-viewport img { object-position: center 25%; }
+.project-card--zugweise .zugweise-art { height: auto; padding: 28px 0 34px; background: radial-gradient(ellipse at 50% 70%, #253c4b, #10171d 78%); }
+.zugweise-art .browser-frame--zugweise { width: min(94%, 610px); height: auto; }
+.browser-frame--zugweise .browser-viewport, .browser-frame--zugweise .browser-viewport img { height: auto; }
 .kino-art { background: radial-gradient(ellipse at 50% 100%, #293641, #101417 72%); }
 .kino-window { background: rgba(27,31,38,.78); backdrop-filter: blur(10px); }
 .poster { border: 1px solid rgba(255,255,255,.16); }
@@ -654,7 +657,7 @@ html.page-leaving body { opacity: 0; transform: translateY(-6px); }
   .case-frame, .photo-frame, .gfx-image-art { background: #fff !important; border-color: #c8ccce !important; }
   /* Dark panels survive only as ink. Flatten them so the page reads the same
      whether or not the reader enables "background graphics". */
-  .browser-viewport, .hero-art, .case-frame { background: #fff !important; box-shadow: none !important; }
+  .browser-viewport, .hero-art, .case-frame, .zugweise-art { background: #fff !important; box-shadow: none !important; }
   .case-meta, .case-section, .project-card, figure, .photo-frame { break-inside: avoid; }
   h1, h2, h3 { break-after: avoid; }
   /* A printed page cannot be clicked: spell out where body links go. */
